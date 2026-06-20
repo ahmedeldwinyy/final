@@ -1,0 +1,30 @@
+<div class="hero relative overflow-hidden" #heroContainer>
+  <!-- Background Canvas for Floating Interactive Constellation -->
+  <canvas #particlesCanvas class="particles-canvas"></canvas>
+
+  <!-- Content Layer -->
+  <div class="overlay flex-1 w-full flex items-center justify-center relative z-10 py-12">
+    <div class="container mx-auto px-4 text-center">
+      
+      <p class="tagline-badge inline-flex items-center gap-1.5 py-1 px-4 rounded-full text-xs font-semibold tracking-wider mb-6 bg-[#3279F9]/10 border border-[#3279F9]/20 text-[#3279F9] uppercase font-manrope">
+        ابنِ بطريقة جديدة — Build the new way
+      </p>
+      
+      <p class="university-name text-gray-400 text-lg font-medium tracking-wide mb-3 font-manrope">جامعة كفر الشيخ</p>
+      <h1 class="text-5xl md:text-6xl lg:text-7xl text-white font-bold leading-tight mb-5 font-manrope">
+        كلية الذكاء الاصطناعي
+      </h1>
+      <p class="text-gray-300 font-medium text-lg md:text-xl leading-relaxed mb-10 max-w-3xl mx-auto font-inter">
+        نبني المستقبل بالعلم والابتكار — برامج أكاديمية متميزة في علوم الذكاء الاصطناعي والتعلم الآلي وعلوم البيانات
+      </p>
+      
+      <div class="buttons flex gap-4 justify-center mt-2">
+        <a class="rounded-xl py-3 px-8 btn-navy font-bold" 
+           routerLink="/programs">استكشف البرامج</a>
+        <a class="rounded-xl py-3 px-8 btn-outline-navy font-medium" 
+           (click)="scrollToAbout($event)">عن الكلية</a>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,6 @@
+.program-box:hover .icon-holder {
+  background-color: var(--light-dark-hover);
+}
+.program-box .icon-holder {
+  transition: .3s;
+}

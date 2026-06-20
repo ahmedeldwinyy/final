@@ -1,0 +1,344 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #2563EB;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  --color-accent: #7C3AED;
+  --color-dashboard-bg: #F8FAFC;
+  --color-text-dark: #111827;
+  --color-text-gray: #6B7280;
+  --color-ui-border: #E5E7EB;
+  --font-inter: 'Inter', sans-serif;
+  --font-manrope: 'Manrope', sans-serif;
+
+  /* Custom Homepage Theme mapping */
+  --color-main-dark-blue: var(--main-dark-blue);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-mid: var(--navy-mid);
+  --color-main-yellow: var(--main-yellow);
+  --color-gold-antique: var(--gold-antique);
+  --color-light-dark: var(--light-dark);
+  --color-light-dark-hover: var(--light-dark-hover);
+  --color-text-grey: var(--text-grey);
+  --color-text-dark: var(--text-dark);
+  --color-text-muted: var(--text-muted);
+  --color-main-yellow-hover: var(--main-yellow-hover);
+  --color-border-color: var(--border-color);
+  --color-background: var(--background);
+
+  --shadow-card-shadow: var(--card-shadow);
+  --shadow-shadow-elevated: var(--shadow-elevated);
+
+  --radius-radius: var(--radius);
+}
+
+/* ── Dark Mode ─────────────────────────────────────────────────────────── */
+html, body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.dark {
+  --color-dashboard-bg: #0f1117;
+  --color-text-dark: #f1f5f9;
+  --color-text-gray: #94a3b8;
+  --color-ui-border: #1e2433;
+  background-color: #0f1117 !important;
+  color-scheme: dark;
+}
+
+/* Dark mode utility overrides */
+html.dark .bg-white { background-color: #1a1f2e !important; }
+html.dark .bg-white\/80 { background-color: rgba(26, 31, 46, 0.85) !important; }
+html.dark .bg-slate-50 { background-color: #141824 !important; }
+html.dark .bg-slate-50\/60 { background-color: rgba(20, 24, 36, 0.6) !important; }
+html.dark .bg-slate-100 { background-color: #1e2433 !important; }
+html.dark .border-ui-border { border-color: #1e2433 !important; }
+html.dark .border-slate-100 { border-color: #1e2433 !important; }
+html.dark .border-slate-200 { border-color: #252d3d !important; }
+html.dark .border-slate-200\/80 { border-color: rgba(37, 45, 61, 0.8) !important; }
+html.dark .text-slate-800 { color: #f1f5f9 !important; }
+html.dark .text-slate-700 { color: #e2e8f0 !important; }
+html.dark .text-slate-500 { color: #94a3b8 !important; }
+html.dark .bg-dashboard-bg { background-color: #0f1117 !important; }
+
+/* Dark sidebar */
+html.dark aside { background-color: #111827 !important; border-color: #1e2433 !important; }
+html.dark aside nav a { color: #94a3b8 !important; }
+html.dark aside nav a:hover { background-color: #1a2030 !important; }
+html.dark aside nav a.text-primary { color: #60a5fa !important; }
+html.dark aside .border-t { border-color: #1e2433 !important; }
+
+/* Dark header/navbar */
+html.dark header { background-color: rgba(17, 24, 39, 0.85) !important; border-color: #1e2433 !important; }
+html.dark header input { background-color: #1a2030 !important; color: #f1f5f9 !important; }
+
+/* Dark table rows */
+html.dark tbody tr:hover { background-color: rgba(30, 36, 51, 0.8) !important; }
+
+/* Dark modal */
+html.dark .fixed.inset-0.z-50 > div:last-child { background-color: #1a1f2e !important; border-color: #252d3d !important; }
+
+/* Dark meta cards in course listing */
+html.dark .bg-blue-50\/60 { background-color: rgba(30, 58, 138, 0.15) !important; }
+html.dark .bg-indigo-50\/60 { background-color: rgba(49, 46, 129, 0.15) !important; }
+html.dark .bg-amber-50\/60 { background-color: rgba(120, 53, 15, 0.15) !important; }
+html.dark .bg-emerald-50\/60 { background-color: rgba(6, 78, 59, 0.15) !important; }
+html.dark .bg-blue-50 { background-color: rgba(30, 58, 138, 0.2) !important; }
+html.dark .bg-emerald-50 { background-color: rgba(6, 78, 59, 0.2) !important; }
+html.dark .bg-red-50 { background-color: rgba(127, 29, 29, 0.2) !important; }
+html.dark .bg-amber-50 { background-color: rgba(120, 53, 15, 0.2) !important; }
+html.dark .bg-indigo-50 { background-color: rgba(49, 46, 129, 0.2) !important; }
+
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+:root {
+  --background: rgba(248, 246, 240, 0.92); /* Clean Ivory Cream, semi-transparent */
+  --ivory-cream: rgba(248, 246, 240, 0.92);
+  --main-dark-blue: #0a192f; /* Deep Navy */
+  --navy-deep: #050b14;
+  --navy-mid: #0a192f;
+  --main-yellow: #C5A059; /* Antique Gold */
+  --gold-antique: #C5A059;
+  --light-dark: rgba(10, 25, 47, 0.08);
+  --light-dark-hover: rgba(10, 25, 47, 0.15);
+  --text-grey: #4a5568;
+  --text-dark: #050b14;
+  --color-muted: #f1f5f9;
+  --text-muted: #4a5568;
+  --main-yellow-hover: #b8924c;
+  --border-color: rgba(10, 25, 47, 0.1);
+  --card-shadow: 0 10px 30px rgba(10, 25, 47, 0.02);
+  --shadow-elevated: 0 20px 40px rgba(10, 25, 47, 0.05);
+  --radius: 8px;
+}
+
+a {
+  text-decoration: none;
+}
+
+h2 {
+  margin: 0;
+}
+
+html {
+  background-color: #F8F6F0 !important;
+}
+
+body {
+  transition: .3s;
+  margin: 0;
+  direction: rtl;
+  background-color: transparent !important;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Small */
+@media(min-width: 767px) {
+  .container {
+    width: 750px;
+  }
+}
+
+/*medium*/
+@media(min-width:992px) {
+  .container {
+    width: 970px;
+  }
+}
+
+/* larg */
+@media(min-width:1200px) {
+
+  .container {
+    width: 1170px;
+  }
+}
+
+.container {
+  padding-left: 15px;
+  padding-right: 15px;
+  margin: 0 auto;
+
+}
+.highlight {
+  color: white;
+  background-color: var(--main-dark-blue);
+  font-weight: 500;
+}
+.highlight:hover {
+  background-color: #28528d;
+}
+
+/* Premium Micro-Interactions & Cursors */
+
+/* Ensure all clickable and interactive elements show cursor pointer on hover */
+button,
+a,
+select,
+input[type="button"],
+input[type="submit"],
+.cursor-pointer,
+.data-table-row {
+  cursor: pointer !important;
+}
+
+/* Subtle page fade-in/slide-up animation for all main content layouts */
+main {
+  animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth micro-transitions for all interactive UI elements */
+button,
+a,
+input,
+select,
+.interactive-card {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Elevate buttons slightly on hover */
+button:not(:disabled):hover,
+.interactive-card:hover {
+  transform: translateY(-1px);
+}
+
+/* Click feedback scale down effect */
+button:not(:disabled):active,
+a:active,
+.interactive-card:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Sidebar navigation link sliding micro-interaction */
+aside nav a {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+aside nav a:hover {
+  transform: translateX(4px);
+}
+
+/* Smooth table row hover transitions */
+tbody tr {
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+tbody tr:hover {
+  background-color: rgba(241, 245, 249, 0.6) !important;
+}
+
+/* Modal scale-up entrance animation */
+.fixed.inset-0.z-50 > div:last-child {
+  animation: modalScaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes modalScaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Premium Scroll Reveal Transitions (Inspired by Antigravity Website) */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px) scale(0.98);
+  will-change: transform, opacity;
+  transition: 
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), 
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Premium Glassmorphic Cards & Shimmer Reflection */
+.magnetic-card {
+  position: relative !important;
+  overflow: hidden !important;
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(12px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(110%) !important;
+  border: 1px solid rgba(197, 160, 89, 0.25) !important;
+  box-shadow: 0 10px 30px rgba(10, 25, 47, 0.02) !important;
+  transition: 
+    transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
+    box-shadow 0.4s ease, 
+    border-color 0.4s ease !important;
+  will-change: transform;
+}
+
+.magnetic-card:hover {
+  border-color: rgba(197, 160, 89, 0.6) !important;
+  box-shadow: 0 20px 40px rgba(10, 25, 47, 0.07) !important;
+}
+
+/* Glass shine/shimmer effect */
+.magnetic-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -150%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(30deg);
+  transition: all 0.6s ease;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.magnetic-card:hover::after {
+  left: 150%;
+  transition: all 0.8s ease;
+}
+
+.magnetic-card.dark-card {
+  background-color: rgba(5, 11, 20, 0.92) !important;
+  border: 1px solid rgba(197, 160, 89, 0.3) !important;
+  color: #ffffff !important;
+}
+
+

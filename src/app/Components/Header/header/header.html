@@ -1,0 +1,33 @@
+<header class="clean-header" [class.scrolled]="isScrolled" [class.hidden-header]="isHidden" dir="rtl">
+  <div class="container mx-auto py-3 flex justify-between items-center px-4">
+
+    <div class="logo flex items-center gap-3">
+      <div class="img flex items-center justify-center w-10 h-10 rounded-full bg-[#1A202C]">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-white">
+          <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path>
+          <path d="M22 10v6"></path>
+          <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path>
+        </svg>
+      </div>
+      <div>
+        <p class="font-bold text-[#1A202C] text-[15px] font-amiri">كلية الذكاء الاصطناعي</p>
+        <p class="text-[12px] text-[#718096]">جامعة كفر الشيخ</p>
+      </div>
+    </div>
+
+    <ul [ngClass]="menuClicked ? 'mobile-menu-active' : 'hidden'" class="md:flex items-center gap-6 nav-links">
+      <li><a routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}" routerLink="/">الرئيسية</a></li>
+      <li><a (click)="scrollToAbout($event)" class="cursor-pointer">عن الكلية</a></li>
+    </ul>
+
+    <div class="flex items-center gap-5">
+      <a class="login-btn" routerLink="/login">تسجيل الدخول</a>
+
+      <ul (click)="menuClicked = !menuClicked" class="menu-icon md:hidden flex items-center justify-center cursor-pointer w-8 h-8">
+        <li [ngClass]="menuClicked ? 'rotate1' : ''"></li>
+        <li [ngClass]="menuClicked ? 'rotate2' : ''"></li>
+        <li [ngClass]="menuClicked ? 'rotate3' : ''"></li>
+      </ul>
+    </div>
+  </div>
+</header>

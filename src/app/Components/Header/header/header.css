@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700&display=swap');
+
+/* الهيدر الأساسي: أبيض عادي زي ما طلبت */
+.clean-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: #ffffff; /* أبيض صريح */
+  border-bottom: 1px solid #f0f0f0;
+  font-family: 'Tajawal', sans-serif;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease, backdrop-filter 0.4s ease, border 0.4s ease;
+  transform: translateY(0);
+}
+
+/* الهيدر لما تحركه (سكرول): بيقلب شفاف زجاجي */
+.clean-header.scrolled {
+  background-color: rgba(255, 255, 255, 0.65); /* شفافية */
+  backdrop-filter: blur(12px); /* بلور يعكس اللي تحته */
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+/* إخفاء الهيدر للأعلى عند السكرول لأسفل */
+.clean-header.hidden-header {
+  transform: translateY(-100%);
+}
+
+.font-amiri {
+  font-family: 'Amiri', serif;
+}
+
+/* ❌ مفيش مربعات خالص ❌ */
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  position: relative;
+  color: #4A5568;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.3rem 0; /* مسافة بسيطة من غير خلفية */
+  background: transparent !important; /* منع أي خلفية بالغلط */
+  transition: color 0.3s ease;
+}
+
+/* الأنيميشن: خط رفيع بيظهر من تحت */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 1.5px;
+  background-color: #1A202C; /* لون الخط كحلي */
+  transition: width 0.3s ease-in-out;
+}
+
+.nav-links a:hover {
+  color: #1A202C;
+}
+
+/* الخط بيكمل للاخر لما تقف عليه أو تكون فاتح الصفحة دي */
+.nav-links a:hover::after,
+.nav-links a.active-link::after {
+  width: 100%;
+}
+
+.nav-links a.active-link {
+  color: #1A202C;
+  font-weight: 700;
+}
+
+/* زر التسجيل */
+.login-btn {
+  background-color: #1A202C;
+  color: #ffffff;
+  padding: 0.5rem 1.2rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+  text-decoration: none;
+}
+
+.login-btn:hover {
+  background-color: #2D3748;
+}
+
+/* الموبايل */
+.menu-icon {
+  position: relative;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0;
+}
+.menu-icon li {
+  width: 20px;
+  height: 2px;
+  background-color: #1A202C;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+.rotate1 { transform: translateY(7px) rotate(45deg); }
+.rotate2 { opacity: 0; }
+.rotate3 { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-menu-active {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: #ffffff;
+  padding: 1.5rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}

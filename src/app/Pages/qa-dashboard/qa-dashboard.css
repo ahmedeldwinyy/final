@@ -1,0 +1,444 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap');
+
+/* ==========================================================================
+   1. LUXURY QA TOKENS & VARIABLES (AUTHORITY EDITION)
+   ========================================================================== */
+:root, :host {
+  /* ---------------- Primary Palette (QA Theme) ---------------- */
+  --navy-deep: #030811; /* أغمق قليلاً للجدية */
+  --navy-mid: #0b1d3a;
+  --navy-light: #16305a;
+  --gold-antique: #C5A059;
+  --gold-light: #e6c887;
+  --gold-gradient: linear-gradient(135deg, #C5A059 0%, #e6c887 100%);
+  --gold-soft: rgba(197, 160, 89, 0.08);
+  --gold-hover: rgba(197, 160, 89, 0.15);
+
+  /* ---------------- Neutral Palette ---------------- */
+  --ivory-cream: #F8F6F0;
+  --pure-white: #ffffff;
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+
+  /* ---------------- Semantic / Status Palette ---------------- */
+  --danger: #dc2626; /* أحمر صارخ للمخالفات */
+  --danger-deep: #991b1b;
+  --danger-bg: #fef2f2;
+  --danger-glow: rgba(220, 38, 38, 0.4);
+
+  --success: #059669; /* أخضر ملكي للاعتمادات */
+  --success-deep: #065f46;
+  --success-bg: #ecfdf5;
+  --success-glow: rgba(5, 150, 105, 0.4);
+
+  --warning: #d97706;
+  --warning-deep: #92400e;
+  --warning-bg: #fffbeb;
+  --warning-glow: rgba(217, 119, 6, 0.4);
+
+  --info: #2563eb;
+  --info-deep: #1e40af;
+  --info-bg: #eff6ff;
+
+  /* ---------------- Typography ---------------- */
+  --font-main: 'Tajawal', sans-serif;
+  --font-heading: 'Amiri', serif;
+  --font-mono: 'Courier New', Courier, monospace;
+
+  /* ---------------- Shadows (Depth & Elevation) ---------------- */
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 10px 20px -3px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 20px 30px -5px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 30px 60px -12px rgba(0, 0, 0, 0.15);
+  --shadow-gold: 0 10px 30px rgba(197, 160, 89, 0.2);
+  --shadow-danger: 0 10px 30px rgba(220, 38, 38, 0.2);
+
+  /* ---------------- Borders & Radius ---------------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+  --border-light: rgba(10, 25, 47, 0.08);
+  --border-gold: rgba(197, 160, 89, 0.3);
+
+  /* ---------------- Transitions ---------------- */
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-luxury: cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-fast: all 0.2s ease-in-out;
+  --transition-normal: all 0.4s var(--ease-luxury);
+  --transition-slow: all 0.6s var(--ease-luxury);
+
+  /* ---------------- Z-Indexes ---------------- */
+  --z-base: 1;
+  --z-elevated: 10;
+  --z-sticky: 200;
+  --z-modal-backdrop: 8000;
+  --z-modal: 9000;
+  --z-alerts: 9999;
+}
+
+/* ==========================================================================
+   2. GLOBAL RESETS & QA WRAPPER
+   ========================================================================== */
+html, body {
+  margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth;
+}
+
+.luxury-portal-wrapper.qa-theme {
+  background-color: var(--ivory-cream) !important;
+  background-image:
+    radial-gradient(circle at 15% 50%, rgba(197,160,89,0.04), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(15,41,77,0.04), transparent 25%);
+  color: var(--slate-800);
+  min-height: 100vh;
+  width: 100%;
+  padding: 60px 0 100px 0;
+  font-family: var(--font-main);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.luxury-portal-wrapper * { box-sizing: border-box; }
+
+.container { max-width: 1400px; margin: 0 auto; padding: 0 30px; position: relative; z-index: var(--z-base); }
+
+/* Scrollbars - QA Tables need elegant scrolling */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--slate-50); border-radius: var(--radius-sm); }
+::-webkit-scrollbar-thumb { background: var(--gold-antique); border-radius: var(--radius-full); border: 2px solid var(--slate-50); }
+::-webkit-scrollbar-thumb:hover { background: var(--navy-mid); }
+::selection { background: var(--navy-deep); color: var(--gold-light); }
+
+/* Text Utilities */
+.text-navy { color: var(--navy-deep) !important; }
+.text-gold { color: var(--gold-antique) !important; }
+.text-slate { color: var(--slate-500) !important; }
+.text-danger { color: var(--danger) !important; }
+.text-success { color: var(--success) !important; }
+.text-warning { color: var(--warning) !important; }
+.font-bold { font-weight: 800 !important; }
+.text-sm { font-size: 0.85rem !important; }
+.text-right { text-align: right !important; }
+.text-center { text-align: center !important; }
+
+/* Flex Utilities */
+.flex-row-between { display: flex; justify-content: space-between; align-items: center; }
+.flex-row-end { display: flex; justify-content: flex-end; align-items: center; }
+.w-full { width: 100% !important; }
+.mt-10 { margin-top: 10px !important; }
+.mt-15 { margin-top: 15px !important; }
+.mt-20 { margin-top: 20px !important; }
+.mt-40 { margin-top: 40px !important; }
+.mb-10 { margin-bottom: 10px !important; }
+.mb-20 { margin-bottom: 20px !important; }
+.pt-10 { padding-top: 10px !important; }
+.pt-15 { padding-top: 15px !important; }
+.pt-20 { padding-top: 20px !important; }
+.pb-10 { padding-bottom: 10px !important; }
+.pb-15 { padding-bottom: 15px !important; }
+
+/* ==========================================================================
+   3. GLOBAL ALERTS (TOP NOTIFICATIONS)
+   ========================================================================== */
+.global-alerts {
+  position: fixed; top: 20px; right: 20px; z-index: var(--z-alerts);
+  display: flex; flex-direction: column; gap: 15px; width: 400px; max-width: calc(100vw - 40px);
+}
+.alert-box {
+  display: flex; align-items: flex-start; gap: 15px; padding: 20px;
+  border-radius: var(--radius-md); background: var(--pure-white);
+  box-shadow: var(--shadow-lg); border-right: 4px solid transparent;
+  animation: slideInRight 0.4s var(--ease-spring) forwards;
+}
+.alert-info { border-color: var(--info); background: var(--info-bg); }
+.alert-warning { border-color: var(--warning); background: var(--warning-bg); }
+.alert-error { border-color: var(--danger); background: var(--danger-bg); }
+.alert-success { border-color: var(--success); background: var(--success-bg); }
+
+.alert-icon { font-size: 1.5rem; line-height: 1; }
+.alert-text { margin: 0; font-size: 0.95rem; font-weight: 700; color: var(--slate-800); line-height: 1.5; flex: 1; }
+.close-alert { background: transparent; border: none; color: var(--slate-500); cursor: pointer; font-size: 1.2rem; padding: 0; transition: var(--transition-fast); }
+.close-alert:hover { color: var(--danger); transform: scale(1.2) rotate(90deg); }
+
+/* ==========================================================================
+   4. QA HEADER & KPIs
+   ========================================================================== */
+.portal-header { text-align: center; margin-bottom: 50px; }
+
+.qa-profile-header {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  padding: 20px 40px; border-radius: var(--radius-xl);
+  display: inline-flex; align-items: center; justify-content: space-between;
+  box-shadow: var(--shadow-md); border: 1px solid var(--border-gold);
+  margin: 0 auto 40px; gap: 40px;
+}
+
+.qa-info-wrapper { display: flex; align-items: center; gap: 20px; }
+.qa-avatar .avatar {
+  background: var(--navy-deep); color: var(--gold-antique);
+  width: 60px; height: 60px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--gold-antique); box-shadow: var(--shadow-gold);
+}
+.student-name { margin: 0 0 5px 0; font-size: 1.3rem; font-weight: 900; letter-spacing: 0.5px; }
+.student-id { font-size: 0.9rem; color: var(--slate-500); font-weight: 600; }
+
+.quick-stats-divider { width: 1px; height: 60px; background: var(--slate-200); }
+
+.qa-kpis { display: flex; gap: 35px; }
+.stat-item { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.stat-val { font-size: 1.8rem; font-weight: 900; line-height: 1; margin-bottom: 5px; font-family: var(--font-mono); letter-spacing: -1px; }
+.stat-lbl { font-size: 0.8rem; color: var(--slate-500); font-weight: 700; text-transform: uppercase; }
+
+.main-title { font-family: var(--font-heading); font-size: 3.5rem; color: var(--navy-deep); margin: 0 0 20px 0; }
+.text-glow { text-shadow: 0 4px 15px rgba(197, 160, 89, 0.2); }
+.gold-separator { width: 120px; height: 4px; background: var(--gold-gradient); margin: 0 auto 25px; border-radius: var(--radius-full); }
+.subtitle { font-size: 1.2rem; color: var(--slate-600); max-width: 700px; margin: 0 auto; line-height: 1.6; }
+
+/* ==========================================================================
+   5. NAVIGATION TABS (QA CONTROL)
+   ========================================================================== */
+.qa-nav-tabs {
+  display: flex; justify-content: center; gap: 15px; padding: 15px;
+  background: var(--pure-white); border-radius: var(--radius-full);
+  margin-bottom: 50px; box-shadow: var(--shadow-md);
+  position: sticky; top: 20px; z-index: var(--z-sticky);
+}
+
+.luxury-tab {
+  display: flex; align-items: center; gap: 10px;
+  background: transparent; border: none; padding: 12px 25px;
+  font-size: 1.05rem; font-weight: 800; color: var(--slate-500);
+  border-radius: var(--radius-full); cursor: pointer;
+  transition: var(--transition-normal); font-family: var(--font-main);
+}
+.luxury-tab svg { transition: var(--transition-fast); }
+.luxury-tab:hover { background: var(--slate-50); color: var(--navy-deep); }
+.luxury-tab.active { background: var(--navy-deep); color: var(--gold-antique); box-shadow: var(--shadow-gold); }
+.luxury-tab.active svg { color: var(--gold-antique); }
+
+/* ==========================================================================
+   6. COMMON CARDS & ELEMENTS
+   ========================================================================== */
+.luxury-card {
+  background: var(--pure-white) !important;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--slate-200);
+  padding: 30px;
+  transition: var(--transition-normal);
+  position: relative;
+}
+
+.hover-glow:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--gold-antique);
+}
+
+.section-title { font-family: var(--font-heading); font-size: 2rem; color: var(--navy-deep); margin: 0 0 25px 0; border-right: 5px solid var(--gold-antique); padding-right: 15px; }
+.tab-section-title { font-family: var(--font-heading); font-size: 1.8rem; color: var(--navy-deep); margin: 0 0 10px 0; }
+
+.search-input-wrapper { position: relative; width: 100%; }
+.luxury-select {
+  width: 100%; padding: 12px 20px; border: 2px solid var(--slate-200);
+  border-radius: var(--radius-md); font-family: var(--font-main); font-size: 1rem;
+  font-weight: 600; color: var(--navy-deep); background: var(--slate-50);
+  transition: var(--transition-fast);
+}
+.luxury-select:focus { outline: none; border-color: var(--gold-antique); background: var(--pure-white); box-shadow: 0 0 0 4px var(--gold-soft); }
+
+.badge { display: inline-flex; align-items: center; justify-content: center; padding: 5px 12px; font-size: 0.8rem; font-weight: 800; border-radius: var(--radius-sm); letter-spacing: 0.5px; }
+.luxury-badge-gold { background: var(--gold-soft); color: var(--gold-antique); border: 1px solid var(--border-gold); }
+.luxury-badge-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(220, 38, 38, 0.2); }
+.luxury-badge-warning { background: var(--warning-bg); color: var(--warning-deep); border: 1px solid rgba(217, 119, 6, 0.2); }
+
+.header-border { border-bottom: 1px dashed var(--slate-200); }
+
+/* Buttons */
+.luxury-btn-outline-gold, .luxury-btn-outline-danger {
+  background: transparent; padding: 10px 20px; font-size: 0.95rem; font-weight: 800;
+  border-radius: var(--radius-md); cursor: pointer; transition: var(--transition-normal);
+  display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-main);
+}
+.luxury-btn-outline-gold { border: 2px solid var(--gold-antique); color: var(--gold-antique); }
+.luxury-btn-outline-gold:hover { background: var(--gold-antique); color: var(--pure-white); box-shadow: var(--shadow-gold); }
+.luxury-btn-outline-danger { border: 2px solid var(--danger); color: var(--danger); }
+.luxury-btn-outline-danger:hover { background: var(--danger); color: var(--pure-white); box-shadow: var(--shadow-danger); }
+
+.luxury-btn-solid-navy, .luxury-btn-solid-success, .luxury-btn-solid-danger {
+  padding: 12px 25px; font-size: 1rem; font-weight: 800; border-radius: var(--radius-md);
+  cursor: pointer; transition: var(--transition-normal); border: none; color: var(--pure-white);
+  display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-main);
+}
+.luxury-btn-solid-navy { background: var(--navy-deep); }
+.luxury-btn-solid-navy:hover { background: var(--navy-light); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.luxury-btn-solid-success { background: var(--success); }
+.luxury-btn-solid-success:hover { background: var(--success-deep); box-shadow: 0 10px 20px var(--success-glow); transform: translateY(-2px); }
+.luxury-btn-solid-danger { background: var(--danger); }
+.luxury-btn-solid-danger:hover { background: var(--danger-deep); box-shadow: 0 10px 20px var(--danger-glow); transform: translateY(-2px); }
+
+.btn-sm { padding: 8px 15px !important; font-size: 0.85rem !important; }
+
+/* ==========================================================================
+   7. TAB 1: OVERVIEW & QA TABLE (THE MATRIX)
+   ========================================================================== */
+.grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; }
+
+/* Critical Alerts inside Overview */
+.alert-card { padding: 25px; display: flex; flex-direction: column; justify-content: space-between; }
+.border-danger { border-top: 4px solid var(--danger) !important; background: linear-gradient(to bottom, var(--danger-bg), var(--pure-white) 30%); }
+.alert-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.alert-time { font-size: 0.8rem; color: var(--danger); font-weight: 700; font-family: var(--font-mono); }
+.alert-issue { font-size: 1.2rem; margin: 0 0 10px 0; color: var(--navy-deep); font-weight: 800; }
+.alert-desc { margin: 0 0 20px 0; font-size: 0.95rem; line-height: 1.6; flex: 1; }
+
+/* The Master QA Table */
+.qa-table-container { padding: 0 !important; overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--slate-200); }
+.qa-table { width: 100%; border-collapse: collapse; text-align: right; min-width: 1000px; }
+
+.qa-table th {
+  background: var(--navy-deep); color: var(--gold-antique); padding: 18px 20px;
+  font-weight: 800; font-size: 0.95rem; white-space: nowrap; position: sticky; top: 0;
+  border-bottom: 4px solid var(--gold-antique);
+}
+
+.qa-table td { padding: 18px 20px; border-bottom: 1px solid var(--slate-100); vertical-align: middle; transition: var(--transition-fast); }
+.table-row-hover:hover td { background-color: var(--slate-50); }
+
+.luxury-tag-gold { background: var(--gold-soft); border: 1px solid var(--border-gold); padding: 5px 10px; border-radius: var(--radius-sm); color: var(--gold-antique); font-weight: 800; font-family: var(--font-mono); }
+
+.status-cell { text-align: center; }
+.status-icon { display: inline-flex; align-items: center; justify-content: center; }
+
+.status-pill { display: inline-block; padding: 6px 12px; border-radius: var(--radius-full); font-size: 0.85rem; font-weight: 800; white-space: nowrap; }
+.badge-success { background: var(--success-bg); color: var(--success-deep); border: 1px solid var(--success-glow); }
+.badge-warning { background: var(--warning-bg); color: var(--warning-deep); border: 1px solid var(--warning-glow); }
+.badge-danger { background: var(--danger-bg); color: var(--danger-deep); border: 1px solid var(--danger-glow); }
+
+/* ==========================================================================
+   8. TAB 2: VALIDATION CENTER (APPROVALS)
+   ========================================================================== */
+.validation-list { display: flex; flex-direction: column; gap: 20px; }
+.validation-card { border-right: 5px solid var(--warning); padding: 30px; display: flex; flex-direction: column; }
+.val-header { display: flex; flex-direction: column; gap: 15px; }
+.val-title-group { display: flex; align-items: center; gap: 15px; }
+.val-doc-title { margin: 0; font-size: 1.4rem; font-weight: 800; }
+.val-meta { display: flex; flex-wrap: wrap; gap: 15px; font-size: 0.95rem; align-items: center; }
+.separator-dot { color: var(--slate-300); }
+.val-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+.action-group { display: flex; gap: 15px; }
+
+/* ==========================================================================
+   9. TAB 3: PSYCHOMETRICS & ANALYTICS
+   ========================================================================== */
+.analytics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px; }
+
+.chart-card, .alerts-card { padding: 30px; display: flex; flex-direction: column; }
+.chart-title { margin: 0 0 25px 0; font-size: 1.3rem; font-weight: 800; padding-bottom: 15px; border-bottom: 2px solid var(--slate-100); }
+
+/* ILO Progress Bars */
+.luxury-stats-bg { background: var(--slate-50); padding: 25px; border-radius: var(--radius-md); border: 1px solid var(--slate-200); flex: 1; }
+.ilo-bar-group { display: flex; flex-direction: column; gap: 8px; }
+.ilo-label { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 700; color: var(--slate-600); }
+.progress-track { width: 100%; height: 10px; background: var(--slate-200); border-radius: var(--radius-full); overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.1); }
+.progress-fill { height: 100%; border-radius: var(--radius-full); transition: width 1s var(--ease-luxury); }
+.bg-navy { background: var(--navy-deep); }
+.bg-gold { background: var(--gold-antique); }
+.bg-success { background: var(--success); }
+
+/* Psycho Alerts List */
+.psycho-alerts-list { max-height: 300px; overflow-y: auto; padding-right: 10px; }
+.psycho-item { transition: var(--transition-fast); padding: 15px; border-radius: var(--radius-sm); }
+.psycho-item:hover { background: var(--danger-bg); }
+.q-text { margin: 0; font-size: 1rem; line-height: 1.5; }
+.psycho-stats { flex-wrap: wrap; gap: 10px; }
+
+/* ==========================================================================
+   10. TAB 4: EXPORT CENTER
+   ========================================================================== */
+.export-card { border-top: 5px solid var(--gold-antique); display: flex; flex-direction: column; align-items: center; padding: 40px 30px; }
+.export-icon-wrapper { background: var(--gold-soft); padding: 20px; border-radius: 50%; border: 1px dashed var(--gold-antique); }
+.export-course-name { font-size: 1.3rem; margin: 0 0 5px 0; }
+.export-checks p { margin: 5px 0; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+
+/* ==========================================================================
+   11. MODALS & OVERLAYS (REJECTION)
+   ========================================================================== */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+  background: rgba(3, 8, 17, 0.7); backdrop-filter: blur(10px);
+  z-index: var(--z-modal-backdrop); display: flex; align-items: center; justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+.modal-content { width: 90%; max-width: 600px; padding: 40px; box-shadow: var(--shadow-xl); z-index: var(--z-modal); }
+.modal-header h3 { font-size: 1.5rem; font-weight: 800; }
+.modal-body p { font-size: 1.05rem; }
+
+/* ==========================================================================
+   12. KEYFRAME ANIMATIONS (THE VIBE)
+   ========================================================================== */
+@keyframes slideInRight { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+@keyframes badge-pulse-red { 0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); } 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); } }
+
+.animated-fade-in { animation: fadeIn 0.6s var(--ease-luxury) forwards; }
+.animated-slide-up { animation: slideUp 0.5s var(--ease-luxury) forwards; }
+.badge-pulse { animation: badge-pulse-red 2s infinite; }
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after {
+  content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+  transform: rotate(45deg); animation: shine 3s infinite;
+}
+@keyframes shine { 0% { left: -100%; } 20% { left: 100%; } 100% { left: 100%; } }
+
+.reveal-el { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal-el.is-revealed { opacity: 1; transform: translateY(0); }
+
+/* ==========================================================================
+   13. RESPONSIVE DESIGN (TABLETS & MOBILE)
+   ========================================================================== */
+@media (max-width: 1200px) {
+  .analytics-grid { grid-template-columns: 1fr; }
+  .qa-profile-header { flex-direction: column; text-align: center; gap: 20px; }
+  .qa-info-wrapper { flex-direction: column; }
+  .info.text-right { text-align: center !important; }
+  .quick-stats-divider { width: 100%; height: 1px; }
+}
+
+@media (max-width: 768px) {
+  .luxury-portal-wrapper.qa-theme { padding-top: 20px; }
+  .qa-nav-tabs { flex-direction: column; border-radius: var(--radius-md); position: relative; top: 0; }
+  .val-actions { justify-content: center; }
+  .action-group { width: 100%; flex-direction: column; }
+  .qa-table-container { border-radius: 0; border-left: none; border-right: none; }
+}
+
+/* ==========================================================================
+   14. PRINT MEDIA (CRITICAL FOR QA REPORTS)
+   ========================================================================== */
+@media print {
+  .luxury-portal-wrapper.qa-theme { background: white !important; padding: 0 !important; }
+  .qa-nav-tabs, .global-alerts, .modal-overlay, button { display: none !important; }
+  .container { max-width: 100% !important; padding: 0 !important; }
+  .luxury-card { box-shadow: none !important; border: 1px solid #000 !important; page-break-inside: avoid; }
+  .qa-table th { background: #eee !important; color: #000 !important; border-bottom: 2px solid #000 !important; }
+  .qa-table td { border-bottom: 1px solid #ccc !important; }
+  .main-title { font-size: 24pt !important; color: #000 !important; text-shadow: none !important; }
+  .badge { border: 1px solid #000 !important; color: #000 !important; background: transparent !important; }
+  * { color: #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

@@ -1,0 +1,306 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+.royal-about-container {
+  background-color: #f4f1ea;
+  color: #0a192f;
+  font-family: 'Manrope', sans-serif;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.about-hero {
+  /* تعديل مسار صورة الخلفية للمسار الصحيح بالظبط */
+  background: linear-gradient(rgba(10, 25, 47, 0.6), rgba(10, 25, 47, 0.95)),
+              url('/assets/images/back.jpg') center 30% / cover no-repeat;
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+}
+.hero-content {
+  margin-top: 190px; /* كل ما تكبر الرقم ده، الجملة هتنزل لتحت أكتر */
+  animation: fadeInUp 1.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+.gold-subtitle {
+  color: #d4af37;
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+  display: block;
+  font-weight: 500;
+}
+
+.main-title {
+  font-family: 'Amiri', serif;
+  font-size: 3.8rem;
+  color: #ffffff;
+  margin-bottom: 25px;
+  line-height: 1.2;
+}
+
+.gold-divider {
+  width: 100px;
+  height: 2px;
+  background-color: #d4af37;
+  margin: 0 auto;
+}
+
+.content-section {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 100px 10%;
+  gap: 60px;
+  align-items: center;
+}
+
+.text-side {
+  flex: 1;
+  min-width: 320px;
+}
+
+.section-title {
+  font-family: 'Amiri', serif;
+  font-size: 2.5rem;
+  color: #0a192f;
+  margin-bottom: 35px;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  right: 0;
+  width: 60%;
+  height: 2px;
+  background-color: #d4af37;
+}
+
+.paragraph {
+  font-size: 1.15rem;
+  line-height: 2;
+  color: #4a5568;
+  margin-bottom: 25px;
+  text-align: justify;
+}
+
+.image-side {
+  flex: 1;
+  min-width: 320px;
+  display: flex;
+  justify-content: center;
+}
+
+.royal-frame {
+  position: relative;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  box-shadow: 0 20px 40px rgba(10, 25, 47, 0.08);
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  width: 100%;
+}
+
+.royal-frame:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 50px rgba(10, 25, 47, 0.12);
+}
+
+.image-container {
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  background-color: #0a192f;
+}
+
+.fit-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.royal-frame:hover .fit-image {
+  transform: scale(1.05);
+}
+
+.corner-tl, .corner-br {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border: 3px solid #d4af37;
+  transition: width 0.4s ease, height 0.4s ease;
+}
+
+.corner-tl {
+  top: -8px;
+  right: -8px;
+  border-bottom: none;
+  border-left: none;
+}
+
+.corner-br {
+  bottom: -8px;
+  left: -8px;
+  border-top: none;
+  border-right: none;
+}
+
+.royal-frame:hover .corner-tl,
+.royal-frame:hover .corner-br {
+  width: 70px;
+  height: 70px;
+}
+
+.netflix-gallery-section {
+  background-color: #050b14;
+  padding: 80px 0;
+  overflow: hidden;
+  box-shadow: inset 0 20px 50px rgba(0,0,0,0.5), inset 0 -20px 50px rgba(0,0,0,0.5);
+}
+
+.gallery-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.cinematic-title {
+  font-family: 'Amiri', serif;
+  color: #ffffff;
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.slider-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 20px 0;
+}
+
+.slider-container::before,
+.slider-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 15vw;
+  height: 100%;
+  z-index: 2;
+}
+
+.slider-container::before {
+  left: 0;
+  background: linear-gradient(to right, #050b14, transparent);
+}
+
+.slider-container::after {
+  right: 0;
+  background: linear-gradient(to left, #050b14, transparent);
+}
+
+.slider-track {
+  display: inline-flex;
+  gap: 20px;
+  animation: scrollTrack 40s linear infinite;
+}
+
+.slider-container:hover .slider-track {
+  animation-play-state: paused;
+}
+
+.netflix-card {
+  width: 450px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 4px;
+  filter: grayscale(40%) contrast(1.1);
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.netflix-card:hover {
+  filter: grayscale(0) contrast(1.1);
+  transform: scale(1.03) translateY(-10px);
+  z-index: 5;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+  border: 1px solid #d4af37;
+}
+
+.vision-mission-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 35px;
+  padding: 0 10% 100px;
+  justify-content: center;
+}
+
+.card {
+  background: #ffffff;
+  padding: 50px 30px;
+  flex: 1;
+  min-width: 280px;
+  text-align: center;
+  border-top: 4px solid #0a192f;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.08), transparent);
+  transition: 0.8s;
+}
+
+.card:hover::before {
+  left: 100%;
+}
+
+.card:hover {
+  transform: translateY(-12px);
+  border-color: #d4af37;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+.card .icon {
+  margin-bottom: 25px;
+}
+
+.card h3 {
+  font-family: 'Amiri', serif;
+  font-size: 2rem;
+  color: #0a192f;
+  margin-bottom: 20px;
+}
+
+.card p {
+  color: #4a5568;
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scrollTrack {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(50%); }
+}
+
+@media (max-width: 768px) {
+  .content-section { padding: 60px 5%; }
+  .main-title { font-size: 2.5rem; }
+  .vision-mission-section { padding: 0 5% 60px; }
+  .netflix-card { width: 300px; height: 200px; }
+}

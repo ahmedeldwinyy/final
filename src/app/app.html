@@ -1,0 +1,14 @@
+<app-cursor-glow *ngIf="!isDashboard"></app-cursor-glow>
+<app-neural-background *ngIf="!isDashboard"></app-neural-background>
+<app-header *ngIf="!isDashboard"></app-header>
+<router-outlet></router-outlet>
+<app-footer *ngIf="!isDashboard"></app-footer>
+<app-ai-companion-orb *ngIf="!isDashboard"></app-ai-companion-orb>
+
+<!-- Global Notification Alert -->
+<div *ngIf="alertService.alert() as activeAlert" 
+     [ngClass]="activeAlert.type === 'success' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-red-50 text-red-800 border-red-200'"
+     class="fixed top-5 right-5 z-[200] px-4 py-3 rounded-xl border shadow-lg flex items-center gap-2 animate-bounce">
+  <span class="material-symbols-outlined text-lg">{{ activeAlert.type === 'success' ? 'check_circle' : 'error' }}</span>
+  <span class="text-sm font-semibold">{{ activeAlert.message }}</span>
+</div>

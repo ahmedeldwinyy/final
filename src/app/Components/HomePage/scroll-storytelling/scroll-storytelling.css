@@ -1,0 +1,487 @@
+/* Scroll Storytelling Track */
+.scroll-storytelling-track {
+  position: relative;
+  min-height: 440vh; /* Scroll space length */
+  background-color: #050b14;
+  overflow: visible;
+  z-index: 20;
+}
+
+/* Sticky Container */
+.storytelling-sticky-container {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Cinematic Background Overlay */
+.storytelling-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: #050b14;
+  z-index: 2;
+  will-change: opacity;
+  pointer-events: none;
+  transition: opacity 0.1s ease-out;
+}
+
+/* Soft Particles & Dust */
+.storytelling-particles-container {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  will-change: opacity;
+  transition: opacity 0.1s ease-out;
+}
+
+.glow-point {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(45px);
+  opacity: 0.3;
+}
+
+.glow-point.p1 { top: 15%; left: 20%; width: 220px; height: 220px; background: #60a5fa; animation: floatParticle 16s ease-in-out infinite alternate; }
+.glow-point.p2 { top: 60%; right: 15%; width: 260px; height: 260px; background: #6e7ebb; animation: floatParticle 20s ease-in-out infinite alternate-reverse; }
+.glow-point.p3 { bottom: 10%; left: 35%; width: 180px; height: 180px; background: #C5A059; animation: floatParticle 14s ease-in-out infinite alternate; }
+.glow-point.p4 { top: 40%; left: 10%; width: 140px; height: 140px; background: #a855f7; opacity: 0.15; }
+.glow-point.p5 { bottom: 30%; right: 40%; width: 200px; height: 200px; background: #10b981; opacity: 0.12; }
+
+/* Mascot Positioning Viewport */
+.mascot-viewport-container {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.storytelling-mascot-wrapper {
+  width: 220px;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  transform-origin: center center;
+  /* Smooth CSS transition driven by signal values */
+  transition: transform 0.15s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.robot-mascot-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Chest Core Pulse Animation */
+.chest-glow-pulse {
+  animation: chestPulse 2.5s ease-in-out infinite alternate;
+}
+
+/* STAGE 3 Welcome Messages */
+.welcome-messages-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.welcome-text-container {
+  position: absolute;
+  width: 100%;
+  max-width: 800px;
+  text-align: center;
+  padding: 0 20px;
+  will-change: opacity;
+  transition: opacity 0.15s ease-out;
+}
+
+.welcome-heading {
+  font-size: 36px;
+  font-weight: 800;
+  color: #ffffff;
+  font-family: 'Manrope', sans-serif;
+  text-shadow: 0 4px 20px rgba(5, 11, 20, 0.85);
+  letter-spacing: -0.5px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .welcome-heading {
+    font-size: 26px;
+  }
+}
+
+/* STAGE 5 Narrative content */
+.narrative-content-zone {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: opacity;
+  transition: opacity 0.15s ease-out;
+}
+
+.narrative-slide {
+  position: absolute;
+  width: 100%;
+  max-width: 1100px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  opacity: 0;
+  transform: translateY(30px);
+  pointer-events: none;
+  transition: opacity 0.4s ease-in-out, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.narrative-slide.active-slide {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+@media (max-width: 991px) {
+  .narrative-slide {
+    flex-direction: column-reverse !important;
+    gap: 30px;
+    padding: 0 24px;
+    text-align: center;
+  }
+}
+
+.narrative-text-box {
+  flex: 1;
+  max-width: 480px;
+  text-align: right;
+  direction: rtl;
+}
+
+@media (max-width: 991px) {
+  .narrative-text-box {
+    max-width: 100%;
+    text-align: center;
+  }
+}
+
+.slide-subtitle {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  display: inline-block;
+}
+
+.slide-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-top: 8px;
+  margin-bottom: 12px;
+  font-family: 'Manrope', sans-serif;
+  line-height: 1.35;
+}
+
+@media (max-width: 480px) {
+  .slide-title {
+    font-size: 22px;
+  }
+}
+
+.slide-desc {
+  font-size: 14px;
+  color: rgba(248, 246, 240, 0.72);
+  line-height: 1.75;
+  margin: 0;
+}
+
+.narrative-visual-box {
+  flex: 1;
+  max-width: 450px;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.visual-wrapper {
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 24px;
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+  position: relative;
+}
+
+/* Neural Network sub animation */
+.neural-network-sub {
+  width: 100%;
+  height: 100%;
+  padding: 30px;
+}
+
+.node-particle {
+  animation: runLink 3s linear infinite;
+}
+
+.p-node-1 { animation-delay: 0s; }
+.p-node-2 { animation-delay: 1.5s; }
+
+/* Project mini cards */
+.project-mini-card {
+  position: absolute;
+  width: 180px;
+  background: rgba(10, 25, 47, 0.8);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 16px;
+  text-align: right;
+  direction: rtl;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.project-mini-card.pr1 {
+  top: 30px;
+  right: 30px;
+  animation: floatCard 4s ease-in-out infinite alternate;
+}
+
+.project-mini-card.pr2 {
+  bottom: 30px;
+  left: 30px;
+  animation: floatCard 4s ease-in-out infinite alternate-reverse;
+}
+
+/* Cluster Box */
+.star-glow-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #ffffff;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 6px #C5A059);
+}
+
+.star-glow-dot.gd1 { top: 40%; left: 30%; animation: pulseGlow 2s infinite alternate; }
+.star-glow-dot.gd2 { top: 30%; left: 70%; animation: pulseGlow 2s infinite alternate-reverse; }
+.star-glow-dot.gd3 { top: 75%; left: 55%; animation: pulseGlow 2.5s infinite alternate; }
+
+/* Cyber Horizon Box */
+.horizon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at bottom, rgba(96, 165, 250, 0.15) 0%, transparent 70%);
+}
+
+.horizon-grid {
+  position: absolute;
+  bottom: 0;
+  width: 200%;
+  height: 60%;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+  transform: perspective(60px) rotateX(45deg);
+  transform-origin: bottom center;
+  animation: gridScroll 12s linear infinite;
+}
+
+.glowing-orb-horizon {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #60a5fa 0%, transparent 70%);
+  filter: blur(5px);
+  bottom: 20%;
+  opacity: 0.7;
+  animation: chestPulse 3s ease-in-out infinite alternate;
+}
+
+/* STAGE 6 CTA Section */
+.final-cta-container {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  will-change: opacity;
+  transition: opacity 0.15s ease-out;
+}
+
+.cta-message-box {
+  background: rgba(10, 25, 47, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 40px;
+  border-radius: 32px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+  animation: slideEntrance 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cta-heading {
+  font-size: 34px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.35;
+}
+
+@media (max-width: 480px) {
+  .cta-heading {
+    font-size: 24px;
+  }
+}
+
+.cta-desc {
+  font-size: 14.5px;
+  color: rgba(248, 246, 240, 0.7);
+  line-height: 1.7;
+}
+
+/* Premium Animated Down Arrow CTA */
+.storytelling-down-arrow-container {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  margin-top: 32px;
+  transition: transform 0.3s ease;
+}
+
+.storytelling-down-arrow-container:hover {
+  transform: translateY(2px);
+}
+
+.animated-arrow-circle {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  background: rgba(197, 160, 89, 0.05);
+  box-shadow: 0 0 15px rgba(197, 160, 89, 0.1);
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  animation: arrowBounceVertical 2s infinite ease-in-out;
+}
+
+.storytelling-down-arrow-container:hover .animated-arrow-circle {
+  border-color: rgba(197, 160, 89, 0.85);
+  background: rgba(197, 160, 89, 0.15);
+  box-shadow: 0 0 25px rgba(197, 160, 89, 0.35);
+  animation-play-state: paused;
+}
+
+.storytelling-down-arrow-container:hover .arrow-label {
+  color: #ffffff;
+  opacity: 1;
+  text-shadow: 0 0 8px rgba(197, 160, 89, 0.5);
+}
+
+@keyframes arrowBounceVertical {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+/* Keyframe Animations */
+@keyframes floatParticle {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(30px, -30px) scale(1.1);
+  }
+}
+
+@keyframes chestPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.1);
+    opacity: 1.0;
+  }
+}
+
+@keyframes floatCard {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0% {
+    opacity: 0.3;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1.0;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes gridScroll {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 240px;
+  }
+}
+
+@keyframes slideEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes runLink {
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,0 +1,157 @@
+.constellation-section {
+  background-color: #050b14;
+  color: #ffffff;
+  font-family: 'Inter', 'Manrope', sans-serif;
+}
+
+/* Filter Tab buttons */
+.filter-tab {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(248, 246, 240, 0.7);
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  direction: rtl;
+}
+
+.filter-tab:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.filter-tab.active {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #C5A059;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(197, 160, 89, 0.2);
+}
+
+/* Specific Category Actives */
+.filter-tab.active.tab-ml { border-color: #a855f7; box-shadow: 0 0 12px rgba(168, 85, 247, 0.25); }
+.filter-tab.active.tab-cv { border-color: #3b82f6; box-shadow: 0 0 12px rgba(59, 130, 246, 0.25); }
+.filter-tab.active.tab-nlp { border-color: #C5A059; box-shadow: 0 0 12px rgba(197, 160, 89, 0.25); }
+.filter-tab.active.tab-robotics { border-color: #10b981; box-shadow: 0 0 12px rgba(16, 185, 129, 0.25); }
+.filter-tab.active.tab-ds { border-color: #ec4899; box-shadow: 0 0 12px rgba(236, 72, 153, 0.25); }
+
+/* Control buttons reset view */
+.control-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(248, 246, 240, 0.85);
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.control-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Card details dialog overlay positioned absolute inside canvas wrapper */
+.card-details-overlay {
+  position: absolute;
+  width: 320px;
+  background: rgba(10, 25, 47, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 
+    0 15px 35px rgba(5, 11, 20, 0.6),
+    0 0 20px rgba(110, 126, 187, 0.08);
+  pointer-events: auto;
+  z-index: 50;
+  text-align: right;
+  direction: rtl;
+  animation: overlayReveal 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Arrow pointer */
+.card-arrow {
+  position: absolute;
+  top: 80px;
+  left: -7px;
+  width: 14px;
+  height: 14px;
+  background: rgba(10, 25, 47, 0.88);
+  border-left: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.12);
+  transform: rotate(45deg);
+}
+
+.card-category-tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  letter-spacing: 0.5px;
+}
+
+.card-student-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(248, 246, 240, 0.65);
+}
+
+.star-badge-glow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-project-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 10px 0 6px 0;
+  line-height: 1.4;
+  font-family: 'Manrope', sans-serif;
+}
+
+.card-project-desc {
+  font-size: 12.5px;
+  color: rgba(248, 246, 240, 0.8);
+  line-height: 1.6;
+}
+
+.tech-chip {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(248, 246, 240, 0.75);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* Animations */
+@keyframes overlayReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(-10px, 0, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}

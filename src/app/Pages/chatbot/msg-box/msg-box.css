@@ -1,0 +1,20 @@
+::ng-deep .msg h3 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+::ng-deep .msg ul {
+  list-style-type: disc;
+  margin-right: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+::ng-deep .msg li {
+  margin-bottom: 0.5rem;
+}
+
+::ng-deep .msg strong {
+  font-weight: 800;
+}

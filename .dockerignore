@@ -1,0 +1,10 @@
+node_modules
+dist
+.git
+.angular
+.gemini
+.system_generated
+npm-debug.log
+Dockerfile
+docker-compose.yml
+nginx.conf

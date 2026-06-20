@@ -1,0 +1,267 @@
+<div #scrollTrack class="scroll-storytelling-track" dir="rtl">
+  <!-- Pinned Sticky Container -->
+  <div class="storytelling-sticky-container">
+    <!-- Cinematic Dark Background Overlay -->
+    <div class="storytelling-bg-overlay" [style.opacity]="bgOverlayOpacity()"></div>
+
+    <!-- Soft Cosmic Particles & Neural Dust Overlay -->
+    <div class="storytelling-particles-container" [style.opacity]="particlesOpacity()">
+      <div class="glow-point p1"></div>
+      <div class="glow-point p2"></div>
+      <div class="glow-point p3"></div>
+      <div class="glow-point p4"></div>
+      <div class="glow-point p5"></div>
+    </div>
+
+    <!-- MAIN INTERACTIVE MASCOT GUIDE -->
+    <div class="mascot-viewport-container">
+      <div class="storytelling-mascot-wrapper" 
+           [style.transform]="'translate3d(' + mascotTranslateX() + 'px, ' + mascotTranslateY() + 'px, 0) scale(' + mascotScale() + ')'">
+        
+        <!-- Premium SVG Robot Mascot -->
+        <svg class="robot-mascot-svg" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Metallic Chrome Faceplate Gradient -->
+            <linearGradient id="faceplateGrad" x1="100" y1="35" x2="100" y2="145" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1E2A38" />
+              <stop offset="60%" stop-color="#0F172A" />
+              <stop offset="100%" stop-color="#050B14" />
+            </linearGradient>
+
+            <!-- Gold Accents Gradient -->
+            <linearGradient id="goldGrad" x1="50" y1="30" x2="150" y2="150" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#E5C179" />
+              <stop offset="50%" stop-color="#C5A059" />
+              <stop offset="100%" stop-color="#997836" />
+            </linearGradient>
+
+            <!-- Tech Blue Body Gradient -->
+            <linearGradient id="bodyGrad" x1="100" y1="140" x2="100" y2="240" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1E293B" />
+              <stop offset="100%" stop-color="#0F172A" />
+            </linearGradient>
+
+            <!-- Glowing Eye Gradient -->
+            <radialGradient id="eyeGlowGrad" cx="100" cy="100" r="10" fx="100" fy="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="40%" stop-color="#60A5FA" />
+              <stop offset="100%" stop-color="transparent" />
+            </radialGradient>
+
+            <!-- Faceplate Border Glow -->
+            <linearGradient id="borderGlow" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="rgba(197, 160, 89, 0.4)" />
+              <stop offset="100%" stop-color="rgba(110, 126, 187, 0.15)" />
+            </linearGradient>
+          </defs>
+
+          <!-- ROBOT BODY / SHOULDERS (Fades in on Stage 4) -->
+          <g class="robot-body" [style.opacity]="bodyOpacity()">
+            <!-- Neck joint -->
+            <rect x="86" y="138" width="28" height="20" rx="4" fill="#334155" stroke="url(#goldGrad)" stroke-width="1.5" />
+            <path d="M76 150h48l4 8H72l4-8z" fill="#475569" />
+            
+            <!-- Shoulders & Collar -->
+            <path d="M30 178c10-18 35-24 70-24s60 6 70 24l15 42H15L30 178z" fill="url(#bodyGrad)" stroke="url(#borderGlow)" stroke-width="1.5" />
+            
+            <!-- Chest glowing core element -->
+            <circle cx="100" cy="190" r="14" fill="#0A192F" stroke="url(#goldGrad)" stroke-width="1.5" />
+            <circle cx="100" cy="190" r="8" fill="#60A5FA" class="chest-glow-pulse" />
+            <path d="M85 190h30M100 175v30" stroke="rgba(255,255,255,0.25)" stroke-width="1" />
+          </g>
+
+          <!-- ROBOT HEAD -->
+          <g class="robot-head">
+            <!-- Antennae / Ears -->
+            <path d="M26 80l-12-6 2-12 12 4-2 14z" fill="url(#goldGrad)" />
+            <circle cx="15" cy="65" r="3" fill="#60A5FA" />
+
+            <path d="M174 80l12-6-2-12-12 4 2 14z" fill="url(#goldGrad)" />
+            <circle cx="185" cy="65" r="3" fill="#60A5FA" />
+
+            <!-- Ears side bolts -->
+            <rect x="25" y="72" width="10" height="22" rx="3" fill="#475569" stroke="url(#goldGrad)" stroke-width="1" />
+            <rect x="165" y="72" width="10" height="22" rx="3" fill="#475569" stroke="url(#goldGrad)" stroke-width="1" />
+
+            <!-- Main head casing -->
+            <rect x="32" y="38" width="136" height="106" rx="38" fill="url(#faceplateGrad)" stroke="url(#borderGlow)" stroke-width="2" />
+
+            <!-- Forehead sensor line / Gold accent -->
+            <path d="M75 38v10h50V38" stroke="url(#goldGrad)" stroke-width="1.5" fill="none" />
+            <circle cx="100" cy="48" r="2.5" fill="#60A5FA" />
+
+            <!-- Inner Face Screen Shield -->
+            <rect x="42" y="52" width="116" height="78" rx="24" fill="#050B14" stroke="rgba(127, 166, 201, 0.15)" stroke-width="1.5" />
+
+            <!-- EYES GLOW CHANNELS (Opacity tied to scroll) -->
+            <g class="eyes-glowing" [style.opacity]="eyesGlow()">
+              <!-- Left Eye Outer Glow Ring -->
+              <circle cx="70" cy="90" r="14" fill="transparent" stroke="rgba(96, 165, 250, 0.22)" stroke-width="1" />
+              <!-- Left Eye Main Bulb -->
+              <circle cx="70" cy="90" r="9" fill="url(#eyeGlowGrad)" />
+              <circle cx="70" cy="90" r="3.5" fill="#ffffff" />
+              
+              <!-- Right Eye Outer Glow Ring -->
+              <circle cx="130" cy="90" r="14" fill="transparent" stroke="rgba(96, 165, 250, 0.22)" stroke-width="1" />
+              <!-- Right Eye Main Bulb -->
+              <circle cx="130" cy="90" r="9" fill="url(#eyeGlowGrad)" />
+              <circle cx="130" cy="90" r="3.5" fill="#ffffff" />
+            </g>
+
+            <!-- Dynamic activation pulse ring (Stage 3 expansion ripple) -->
+            <circle cx="70" cy="90" [attr.r]="pulseScale() * 12" fill="transparent" stroke="rgba(96, 165, 250, 0.6)" stroke-width="1.5" [style.opacity]="pulseOpacity()" />
+            <circle cx="130" cy="90" [attr.r]="pulseScale() * 12" fill="transparent" stroke="rgba(96, 165, 250, 0.6)" stroke-width="1.5" [style.opacity]="pulseOpacity()" />
+
+            <!-- Cute digital cheek pixels -->
+            <rect x="52" y="106" width="6" height="3" rx="1.5" fill="rgba(197, 160, 89, 0.4)" />
+            <rect x="142" y="106" width="6" height="3" rx="1.5" fill="rgba(197, 160, 89, 0.4)" />
+          </g>
+        </svg>
+
+      </div>
+    </div>
+
+    <!-- STAGE 3: SEQUENTIAL CINEMATIC WELCOME MESSAGES -->
+    <div class="welcome-messages-overlay">
+      <div class="welcome-text-container" [style.opacity]="welcomeOpacity1()">
+        <h2 class="welcome-heading">أهلاً بيك يا باشمهندس المستقبل.</h2>
+      </div>
+      <div class="welcome-text-container" [style.opacity]="welcomeOpacity2()">
+        <h2 class="welcome-heading">نورت منصة كلية الذكاء الاصطناعي.</h2>
+      </div>
+      <div class="welcome-text-container" [style.opacity]="welcomeOpacity3()">
+        <h2 class="welcome-heading">خليني أوريك ليه كليتنا هي بوابتك عشان تبني بكرة...</h2>
+      </div>
+    </div>
+
+    <!-- STAGE 5: STORYTELLING NARRATIVE SCENE (Right-shifted Mascot, Left-shifted Cards) -->
+    <div class="narrative-content-zone" [style.opacity]="storyOpacity()">
+      <!-- STORY STATE 1: Learn AI -->
+      <div class="narrative-slide flex-row-reverse" [class.active-slide]="storyIndex() === 0">
+        <div class="narrative-text-box">
+          <span class="slide-subtitle text-[#C5A059]">01 / المعرفة التفاعلية</span>
+          <h3 class="slide-title">مش بس هتدرس ذكاء اصطناعي.</h3>
+          <p class="slide-desc">
+            مناهجنا مش كلام في كتب وبس. عندنا هتتعلم الخوارزميات بتشتغل إزاي بإيدك، وتدخل في الشبكات العصبية وتفهم اللغات الطبيعية والرؤية الحاسوبية من أول يوم.
+          </p>
+        </div>
+        <div class="narrative-visual-box flex-center">
+          <!-- Animated Neural Network Visual -->
+          <div class="visual-wrapper neural-box">
+            <svg viewBox="0 0 160 160" class="neural-network-sub">
+              <circle cx="30" cy="50" r="5" fill="#a855f7" />
+              <circle cx="30" cy="110" r="5" fill="#a855f7" />
+              <circle cx="80" cy="30" r="5" fill="#3b82f6" />
+              <circle cx="80" cy="80" r="5" fill="#3b82f6" />
+              <circle cx="80" cy="130" r="5" fill="#3b82f6" />
+              <circle cx="130" cy="50" r="5" fill="#C5A059" />
+              <circle cx="130" cy="110" r="5" fill="#C5A059" />
+              
+              <!-- Connection Lines -->
+              <line x1="30" y1="50" x2="80" y2="30" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+              <line x1="30" y1="50" x2="80" y2="80" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+              <line x1="30" y1="110" x2="80" y2="80" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+              <line x1="30" y1="110" x2="80" y2="130" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+              <line x1="80" y1="30" x2="130" y2="50" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+              <line x1="80" y1="80" x2="130" y2="50" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+              <line x1="80" y1="80" x2="130" y2="110" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+              <line x1="80" y1="130" x2="130" y2="110" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+
+              <!-- Pulsing particles running on links -->
+              <circle cx="55" cy="40" r="2.5" fill="#ffffff" class="node-particle p-node-1" />
+              <circle cx="105" cy="65" r="2.5" fill="#ffffff" class="node-particle p-node-2" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- STORY STATE 2: Build Projects -->
+      <div class="narrative-slide flex-row-reverse" [class.active-slide]="storyIndex() === 1">
+        <div class="narrative-text-box">
+          <span class="slide-subtitle text-[#3b82f6]">02 / مشاريع بجد</span>
+          <h3 class="slide-title">ده أنت هتبني مشاريع حقيقية كمان.</h3>
+          <p class="slide-desc">
+            مشاريع طلابنا بتحل مشاكل حقيقية في الدنيا. من طيارات درون وروبوتات ذكية، لحد تشخيص الأمراض وحماية البيئة، هتحول أفكارك لمنتجات بجد تخدم الناس.
+          </p>
+        </div>
+        <div class="narrative-visual-box flex-center">
+          <!-- Project Previews -->
+          <div class="visual-wrapper projects-box relative flex-center">
+            <div class="project-mini-card pr1">
+              <span class="material-symbols-outlined text-[#3b82f6] text-xl">biotech</span>
+              <h4 class="text-xs font-bold mt-1.5 text-white">المرشد الطبي الذكي</h4>
+              <p class="text-[10px] text-gray-400 mt-1">دقة تشخيص 98.4٪</p>
+            </div>
+            <div class="project-mini-card pr2">
+              <span class="material-symbols-outlined text-[#10b981] text-xl">flight_takeoff</span>
+              <h4 class="text-xs font-bold mt-1.5 text-white">طائرة المسح المستقلة</h4>
+              <p class="text-[10px] text-gray-400 mt-1">ملاحة Edge AI ذاتية</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STORY STATE 3: Community -->
+      <div class="narrative-slide flex-row-reverse" [class.active-slide]="storyIndex() === 2">
+        <div class="narrative-text-box">
+          <span class="slide-subtitle text-[#10b981]">03 / عيلتنا الكبيرة</span>
+          <h3 class="slide-title">وهتشتغل مع مجتمع بيكبر كل يوم.</h3>
+          <p class="slide-desc">
+            مش هتكون لوحدك هنا. هتنضم لمجتمع كبير فيه أشطر الطلاب والباحثين والدكاترة، هتشاركو أفكاركم وتشتغلوا في معامل مجهزة بأحدث التقنيات.
+          </p>
+        </div>
+        <div class="narrative-visual-box flex-center">
+          <!-- Stars clusters constellation animation -->
+          <div class="visual-wrapper cluster-box relative flex-center">
+            <div class="star-glow-dot gd1"></div>
+            <div class="star-glow-dot gd2"></div>
+            <div class="star-glow-dot gd3"></div>
+            <svg class="cluster-lines absolute inset-0 w-full h-full">
+              <line x1="30%" y1="40%" x2="70%" y2="30%" stroke="rgba(197, 160, 89, 0.3)" stroke-width="1.5" />
+              <line x1="70%" y1="30%" x2="55%" y2="75%" stroke="rgba(197, 160, 89, 0.3)" stroke-width="1.5" />
+              <line x1="55%" y1="75%" x2="30%" y2="40%" stroke="rgba(197, 160, 89, 0.3)" stroke-width="1.5" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- STORY STATE 4: Future Ready -->
+      <div class="narrative-slide flex-row-reverse" [class.active-slide]="storyIndex() === 3">
+        <div class="narrative-text-box">
+          <span class="slide-subtitle text-[#ec4899]">04 / سوق العمل</span>
+          <h3 class="slide-title">وهتبقى جاهز تقود المستقبل.</h3>
+          <p class="slide-desc">
+            الطلب على مهندسين الذكاء الاصطناعي بيزيد بشكل مش طبيعي. إحنا بنجهزك عشان تقود الثورة دي، وتشتغل في أحسن الشركات جوة وبرة مصر.
+          </p>
+        </div>
+        <div class="narrative-visual-box flex-center">
+          <!-- Cyber Horizon Grid visual -->
+          <div class="visual-wrapper horizon-box">
+            <div class="horizon-grid"></div>
+            <div class="glowing-orb-horizon"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 6: FINAL CALL TO ACTION SCREEN -->
+    <div class="final-cta-container flex-center" [style.opacity]="finalCtaOpacity()">
+      <div class="cta-message-box text-center max-w-xl px-4">
+        <span class="text-xs uppercase tracking-widest text-[#C5A059] font-bold">بوابتك للتميز</span>
+        <h2 class="cta-heading mt-4 font-manrope">رحلتك في عالم الذكاء الاصطناعي بتبدأ من هنا</h2>
+        <p class="cta-desc text-gray-400 mt-4 leading-relaxed">
+          قدم معانا في مجتمعنا الملهم، وابني بكرة بإيدك. كون النجمة الجاية اللي هتنور الكلية.
+        </p>
+        
+        <!-- Premium Animated Down Arrow CTA -->
+        <div (click)="scrollToContact()" class="storytelling-down-arrow-container mt-10 cursor-pointer inline-flex flex-col items-center gap-3">
+          <span class="arrow-label text-xs uppercase tracking-wider text-[#C5A059] font-medium transition-all duration-300 opacity-80">كمل لتحت</span>
+          <div class="animated-arrow-circle flex-center">
+            <span class="material-symbols-outlined text-2xl text-[#C5A059]">keyboard_double_arrow_down</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

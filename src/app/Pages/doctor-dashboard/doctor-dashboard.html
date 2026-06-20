@@ -1,0 +1,457 @@
+<div class="luxury-portal-wrapper" dir="rtl" style="padding-top: 120px;">
+
+  <div class="container">
+
+    <header class="portal-header reveal-el" #revealBlock style="position: relative;">
+
+      <div class="notification-wrapper" style="position: absolute; top: 0; left: 20px; cursor: pointer;" (click)="toggleNotifications()">
+        <span class="badge luxury-badge-danger" *ngIf="unreadNotificationsCount > 0" style="position: absolute; top: -10px; right: -10px; border-radius: 50%; padding: 5px 8px;">{{ unreadNotificationsCount }}</span>
+        <span style="font-size: 1.8rem;">🔔</span>
+      </div>
+
+      <div *ngIf="selectedCourse && getCourseProgress(selectedCourse) === 100" style="position: absolute; top: 0; left: 80px;">
+        <button class="luxury-btn-solid-navy" style="background-color: #166534; border-color: #166534;" (click)="exportCoursePortfolioZIP()">✅ اعتماد وإرسال الملف النهائي</button>
+      </div>
+
+      <div *ngIf="showNotifications" class="luxury-card" style="position: absolute; top: 40px; left: 0; width: 300px; z-index: 1000; text-align: right; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        <div style="padding: 15px; border-bottom: 1px solid var(--border-light); font-weight: bold; color: var(--navy-deep);">الإشعارات الحديثة</div>
+        <div style="max-height: 300px; overflow-y: auto;">
+          <div *ngIf="notifications.length === 0" style="padding: 20px; text-align: center; color: var(--text-muted);">لا توجد إشعارات.</div>
+          <div *ngFor="let notif of notifications" style="padding: 15px; border-bottom: 1px solid var(--border-light);" [style.background]="notif.isRead ? '#fff' : '#f8fafc'">
+            <div style="font-size: 0.85rem; color: var(--gold-antique); font-weight: bold; margin-bottom: 5px;">{{ notif.title }}</div>
+            <div style="font-size: 0.9rem; color: var(--text-dark);">{{ notif.message }}</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 5px;">{{ notif.time | date:'shortTime' }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-content">
+        <span class="badge luxury-badge-dark">نظام الجودة الأكاديمية (QA)</span>
+        <h1 class="main-title">بوابة إدارة المقررات والجودة</h1>
+        <div class="gold-separator"></div>
+        <p class="subtitle">مرحباً بك دكتور {{ currentDoctorName }}، يرجى استكمال متطلبات الجودة للمقررات المسندة إليك وإدارة التقييمات الأونلاين.</p>
+      </div>
+    </header>
+
+    <section class="filters-section reveal-el" #revealBlock *ngIf="!selectedCourse">
+      <div class="luxury-card filter-card">
+        <div class="card-inner flex-row-center">
+
+          <div class="form-group">
+            <label class="luxury-label">السنة الدراسية (Academic Year)</label>
+            <div class="select-wrapper">
+              <select class="luxury-select" [(ngModel)]="selectedYear" (change)="onFilterChange()">
+                <option value="" disabled selected>-- حدد السنة الدراسية --</option>
+                <option *ngFor="let year of years" [value]="year">{{ year }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="luxury-label">الفصل الدراسي (Semester)</label>
+            <div class="select-wrapper">
+              <select class="luxury-select" [(ngModel)]="selectedSemester" (change)="onFilterChange()">
+                <option value="" disabled selected>-- حدد الفصل الدراسي --</option>
+                <option *ngFor="let sem of semesters" [value]="sem">{{ sem }}</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div *ngIf="filteredCourses.length === 0 && !selectedCourse" class="empty-state reveal-el" #revealBlock>
+      <div class="empty-icon">📂</div>
+      <h3>لم يتم تحديد الفصل الدراسي</h3>
+      <p>يرجى اختيار السنة والفصل الدراسي من القوائم أعلاه لعرض المقررات المسندة لسيادتكم.</p>
+    </div>
+
+    <section *ngIf="filteredCourses.length > 0 && !selectedCourse" class="courses-grid-section reveal-el" #revealBlock>
+      <h2 class="section-title">المقررات المسندة (Assigned Courses)</h2>
+
+      <div class="grid-container">
+        <div *ngFor="let course of filteredCourses" class="luxury-card course-card interactive-card" (click)="selectCourse(course)">
+          <div class="card-inner">
+            <div class="card-glow"></div>
+            <div class="course-meta">
+              <span class="badge luxury-badge-gold" dir="ltr">{{ course.code }}</span>
+            </div>
+            <h3 class="course-name" dir="ltr" style="text-align: right;">{{ course.name }}</h3>
+
+            <div class="progress-container">
+              <div class="progress-header">
+                <span class="progress-title">اكتمال ملف الجودة</span>
+                <span class="progress-percentage">{{ getCourseProgress(course) }}%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" [style.width.%]="getCourseProgress(course)"></div>
+              </div>
+              <p class="progress-details">{{ getUploadedCount(course) }} من {{ course.documents.length }} ملفات تم رفعها</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section *ngIf="selectedCourse" class="course-dashboard-section reveal-el" #revealBlock>
+
+      <div class="dashboard-top-bar">
+        <div class="course-id-info">
+          <button class="icon-btn-back" (click)="backToCoursesList()" title="العودة للقائمة">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 19l7-7-7-7"/></svg>
+          </button>
+          <div>
+            <h2 class="course-title-large" dir="ltr" style="text-align: right;">{{ selectedCourse.name }}</h2>
+            <span class="course-code-subtitle">{{ selectedCourse.code }} | {{ selectedCourse.academicYear }} - {{ selectedCourse.semester }} | 👥 الطلاب المسجلين: {{ selectedCourse.enrolledStudents }}</span>
+          </div>
+        </div>
+
+        <div class="dashboard-tabs">
+          <button class="tab-btn" [class.active]="activeTab === 'documents'" (click)="switchTab('documents')">إدارة ملفات الجودة</button>
+          <button class="tab-btn" [class.active]="activeTab === 'online_exams'" (click)="switchTab('online_exams')">الامتحانات الأونلاين</button>
+          <button class="tab-btn" [class.active]="activeTab === 'question_bank'" (click)="switchTab('question_bank')">بنك الأسئلة</button>
+          <button class="tab-btn" [class.active]="activeTab === 'statistics'" (click)="switchTab('statistics')">إحصائيات وتقرير الامتحان</button>
+        </div>
+      </div>
+
+      <div *ngIf="activeTab === 'documents'" class="tab-pane reveal-el" #revealBlock>
+
+        <div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+          <button class="luxury-btn-solid-navy" (click)="exportCoursePortfolioZIP()">📦 تصدير حقيبة المقرر (ZIP)</button>
+        </div>
+
+        <div class="documents-list">
+          <div *ngFor="let doc of selectedCourse.documents" class="luxury-card document-item-card" [class.is-rejected]="doc.status === 'Rejected'">
+            <div class="card-inner doc-inner-grid">
+
+              <div class="doc-info-col">
+                <div class="doc-title-row">
+                  <h4 class="doc-title">{{ doc.title }}</h4>
+                  <span class="status-pill" [ngClass]="getStatusBadgeClass(doc.status)">{{ translateStatus(doc.status) }}</span>
+                  <span *ngIf="doc.isLocked" class="locked-icon" title="مغلق حتى انتهاء موعد الامتحان">🔒</span>
+                </div>
+
+                <p *ngIf="doc.versions.length > 0" class="doc-meta-text">
+                  آخر إصدار: <strong dir="ltr">{{ doc.versions[0].fileName }}</strong>
+                  <span class="meta-divider">|</span>
+                  تاريخ الرفع: {{ doc.versions[0].uploadedAt | date:'medium' }}
+                </p>
+                <p *ngIf="doc.versions.length === 0" class="doc-meta-text text-muted">لم يتم رفع أي ملفات بعد.</p>
+
+                <div *ngIf="doc.status === 'Rejected'" class="rejection-alert">
+                  <strong>تنبيه:</strong> الملف مرفوض من الجودة. يرجى مراجعة التعليقات ورفع نسخة معدلة.
+                </div>
+              </div>
+
+              <div class="doc-actions-col">
+                <button *ngIf="['specification', 'blueprint'].includes(doc.type)" class="luxury-btn-outline-gold" (click)="downloadTemplate(doc.type)">
+                  تحميل القالب (Template) ⭳
+                </button>
+
+                <div class="upload-wrapper" *ngIf="!doc.isLocked">
+                  <label class="luxury-btn-solid-navy">
+                    {{ doc.versions.length > 0 ? 'استبدال ورفع إصدار V' + (doc.versions.length + 1) : 'رفع الملف' }} ⇪
+                    <input type="file" hidden accept=".pdf,.docx" (change)="onFileUpload($event, doc)">
+                  </label>
+                  <span class="upload-hint">مسموح بـ PDF, DOCX (حد أقصى 10MB)</span>
+                </div>
+
+                <div class="upload-wrapper locked-wrapper" *ngIf="doc.isLocked">
+                  <button class="luxury-btn-solid-disabled" disabled>رفع الملف (مغلق)</button>
+                  <span class="upload-hint">يفتح في: {{ doc.unlockDate | date:'shortDate' }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="doc-history-accordion" *ngIf="doc.versions.length > 0 || doc.qaHistory.length > 0">
+              <button class="accordion-toggle" (click)="toggleDocHistory(doc.id)">
+                {{ expandedDocId === doc.id ? 'إخفاء سجل المراجعات والإصدارات ▲' : 'عرض سجل المراجعات والإصدارات ▼' }}
+              </button>
+
+              <div class="accordion-content" [class.open]="expandedDocId === doc.id">
+                <div class="history-grid">
+
+                  <div class="qa-timeline-section">
+                    <h5>تعليقات فريق الجودة (سجل حي)</h5>
+                    <div class="timeline" *ngIf="doc.qaHistory.length > 0">
+                      <div *ngFor="let comment of doc.qaHistory" class="timeline-item">
+                        <div class="timeline-marker" [ngClass]="getStatusBadgeClass(comment.status)"></div>
+                        <div class="timeline-content">
+                          <span class="timeline-date">{{ comment.date | date:'short' }} - {{ comment.author }}</span>
+                          <p class="timeline-text">{{ comment.comment }}</p>
+                        </div>
+                      </div>
+                    </div>
+                    <p *ngIf="doc.qaHistory.length === 0" class="text-muted">لا توجد تعليقات حتى الآن.</p>
+                  </div>
+
+                  <div class="versions-section">
+                    <h5>تاريخ الإصدارات والتوقيع (Version Tracking)</h5>
+                    <ul class="version-list">
+                      <li *ngFor="let v of doc.versions; let vIndex = index" class="version-item">
+                        <span class="v-badge">V{{ v.versionNumber }}</span>
+                        <div class="v-details">
+                          <span class="v-name" dir="ltr">{{ v.fileName }}</span>
+                          <span class="v-date">{{ v.uploadedAt | date:'short' }}</span>
+                          <span *ngIf="v.digitalSignature" style="font-size: 0.75rem; color: #166534; font-weight: bold;">✓ تم التوقيع إلكترونياً</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                          <button *ngIf="!v.digitalSignature" class="luxury-btn-outline-gold" style="padding: 5px 10px; font-size: 0.8rem;" (click)="signDocument(v)">توقيع ✍</button>
+                          <button class="icon-btn-delete" style="color: #ef4444; background: none; border: none; cursor: pointer; font-size: 1.2rem;" title="حذف هذه النسخة" (click)="deleteDocumentVersion(doc, vIndex)">🗑</button>
+                          <button class="icon-btn-download" style="color: var(--gold-antique); background: none; border: none; cursor: pointer; font-size: 1.2rem;" title="تحميل هذه النسخة">⭳</button>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="activeTab === 'online_exams'" class="tab-pane reveal-el" #revealBlock>
+        <div *ngIf="!isCreatingExam">
+          <div class="action-header-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+            <h3>التقييمات الأونلاين للمقرر</h3>
+            <div style="display: flex; gap: 10px;">
+              <button class="luxury-btn-outline-gold" (click)="showBlueprintMatrix()">📊 مصفوفة مخرجات التعلم (ILO)</button>
+              <button class="luxury-btn-solid-navy" (click)="startNewExam()">+ إنشاء امتحان أونلاين جديد</button>
+            </div>
+          </div>
+
+          <div *ngIf="selectedCourse.onlineExams?.length === 0" class="empty-state-small" style="text-align: center; padding: 40px; border: 1px dashed var(--gold-antique);">
+            <p>لا توجد امتحانات أونلاين مسجلة. الطلاب لا يمكنهم رؤية أي تقييمات حالياً.</p>
+          </div>
+
+          <div class="grid-container">
+            <div *ngFor="let exam of selectedCourse.onlineExams; let i = index" class="luxury-card exam-card" style="border-right: 4px solid var(--gold-antique);">
+              <div class="card-inner">
+                <span class="badge luxury-badge-gold" style="float: left;">{{ exam.status }}</span>
+                <h4>{{ exam.title }}</h4>
+                <div style="margin: 10px 0; font-size: 0.9rem; color: var(--text-dark);">
+                  <div dir="rtl">📅 البدء: {{ exam.scheduledTime | date:'short' }}</div>
+                  <div dir="rtl">⏳ الانتهاء: {{ exam.endTime | date:'short' }}</div>
+                </div>
+
+                <div class="exam-stats-mini" style="margin-top: 12px; font-weight: bold; color: var(--gold-antique); cursor: pointer; text-decoration: underline;" (click)="toggleStudentsList(exam.id)">
+                   👥 الطلاب المسجلين دخول: {{ exam.studentsJoinedCount }} طالب (اضغط للتفاصيل)
+                </div>
+
+                <div *ngIf="viewingStudentsForExamId === exam.id" class="joined-students-list" style="margin-top: 15px; background: #fff; border: 1px solid var(--border-light); border-radius: 4px; padding: 10px; max-height: 150px; overflow-y: auto;">
+                   <button (click)="simulateStudentJoin(exam)" style="margin-bottom: 10px; font-size: 0.8rem; padding: 5px 10px; cursor: pointer; background: var(--navy-deep); color: #fff; border: none; border-radius: 3px;">+ محاكاة دخول طالب</button>
+                   <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem;">
+                     <li *ngIf="exam.joinedStudentsList.length === 0" style="color: var(--text-muted); text-align: center;">لم ينضم أي طالب حتى الآن.</li>
+
+                     <li *ngFor="let student of getSortedStudentsByScore(exam.joinedStudentsList)" style="padding: 5px 0; border-bottom: 1px solid #eee; display: flex; flex-direction: column;">
+                       <div style="display: flex; justify-content: space-between; align-items: center;">
+                         <span>• {{ student.name }} <span style="font-size: 0.75rem; color: #888;">({{ student.joinTime | date:'shortTime' }})</span></span>
+                         <span *ngIf="student.score" style="color: #166534; font-weight: bold;">الدرجة: {{ student.score }}</span>
+                       </div>
+                       <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-top: 5px; padding-right: 10px;">
+                         <span *ngIf="student.cheatAttempts && student.cheatAttempts > 0" style="color: #dc2626; font-weight: bold;">⚠️ تغيير التبويب (الغش): {{ student.cheatAttempts }} مرات</span>
+                         <span *ngIf="!student.cheatAttempts || student.cheatAttempts === 0" style="color: #64748b;">✓ ملتزم ولم يغير التبويب</span>
+                       </div>
+                     </li>
+                   </ul>
+                </div>
+
+                <button class="rejection-alert" style="margin-top: 15px; border: none; cursor: pointer; width: 100%; display: block; padding: 10px; font-weight: bold;" (click)="deleteExam(i)">
+                   إلغاء وحذف الامتحان ✖
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="isCreatingExam && currentExam" class="exam-builder-container" style="background: rgba(197, 160, 89, 0.03); padding: 30px; border-radius: 8px; border: 1px solid var(--border-light);">
+          <div class="builder-header" style="display: flex; justify-content: space-between; margin-bottom: 25px; align-items: center;">
+            <h3>محرك بناء الامتحانات (MCQ Engine)</h3>
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <button class="icon-btn-back" title="معاينة شكل الامتحان للطالب" style="margin: 0;">👁️</button>
+              <label class="luxury-btn-solid-navy" style="background-color: #166534; border-color: #166534; cursor: pointer;">
+                📥 استيراد من Excel
+                <input type="file" hidden accept=".xlsx, .xls" (change)="importExcelQuestions($event)">
+              </label>
+              <button class="luxury-btn-outline" (click)="cancelExam()">إلغاء</button>
+            </div>
+          </div>
+
+          <div class="luxury-card filter-card" style="margin-bottom: 30px;">
+            <div class="card-inner flex-row-wrap" style="display: flex; gap: 20px;">
+              <div class="form-group" style="flex: 1;">
+                <label class="luxury-label">عنوان الامتحان</label>
+                <input type="text" class="luxury-select" [(ngModel)]="currentExam.title" style="background: #fff; cursor: text;">
+              </div>
+              <div class="form-group">
+                <label class="luxury-label">وقت البدء</label>
+                <input type="datetime-local" class="luxury-select" [(ngModel)]="currentExam.scheduledTime" style="background: #fff;">
+              </div>
+              <div class="form-group">
+                <label class="luxury-label">وقت الانتهاء</label>
+                <input type="datetime-local" class="luxury-select" [(ngModel)]="currentExam.endTime" style="background: #fff;">
+              </div>
+              <div class="form-group" style="width: 150px;">
+                <label class="luxury-label">تصحيح تلقائي</label>
+                <input type="checkbox" [(ngModel)]="currentExam.autoGrading" style="width: 20px; height: 20px; margin-top: 15px;">
+              </div>
+            </div>
+          </div>
+
+          <div class="questions-list">
+            <div *ngFor="let q of currentExam.questions; let i = index" class="luxury-card" style="margin-bottom: 20px;">
+              <div class="card-inner">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 15px; align-items: center;">
+                  <span class="v-badge">سؤال {{ i + 1 }}</span>
+                  <div style="display: flex; gap: 10px;">
+                    <select [(ngModel)]="q.ilo" style="padding: 5px; border-radius: 4px; border: 1px solid var(--border-light);">
+                      <option value="فهم">فهم</option>
+                      <option value="تذكر">تذكر</option>
+                      <option value="تحليل">تحليل</option>
+                      <option value="تطبيق">تطبيق</option>
+                    </select>
+
+                    <select [(ngModel)]="q.difficulty" style="padding: 5px; border-radius: 4px; border: 1px solid var(--border-light);">
+                      <option value="سهل">سهل</option>
+                      <option value="متوسط">متوسط</option>
+                      <option value="صعب">صعب</option>
+                    </select>
+                    <button class="luxury-btn-outline-gold" style="padding: 5px 10px;" (click)="addToQuestionBank(q)">حفظ في البنك</button>
+                    <button class="rejection-alert" style="margin: 0; padding: 5px 15px; border: none; cursor: pointer;" (click)="removeQuestion(i)">حذف السؤال</button>
+                  </div>
+                </div>
+
+                <textarea class="luxury-select" [(ngModel)]="q.text" placeholder="اكتب نص السؤال هنا..." style="height: 80px; background: #fff; width: 100%; margin-bottom: 20px; cursor: text;"></textarea>
+
+                <div class="options-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                  <div *ngFor="let opt of q.options" class="option-row" [style.background]="opt.isCorrect ? 'rgba(34, 197, 94, 0.05)' : '#fff'" style="border: 1px solid var(--border-light); padding: 10px; display: flex; align-items: center; gap: 10px; border-radius: 4px;">
+                    <button [style.background]="opt.isCorrect ? '#166534' : '#e2e8f0'" [style.color]="opt.isCorrect ? '#fff' : '#475569'" style="border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px; font-weight: bold;" (click)="setCorrectOption(q, opt.id)">
+                      {{ opt.isCorrect ? '✓ صحيح' : 'تحديد' }}
+                    </button>
+                    <input type="text" [(ngModel)]="opt.text" placeholder="خيار الإجابة..." style="border: none; background: transparent; flex: 1; outline: none;">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border-light);">
+            <button class="luxury-btn-outline-gold" (click)="addQuestion()">+ إضافة سؤال يدوي</button>
+            <button class="luxury-btn-solid-navy" (click)="publishExam()">نشر الامتحان للطلاب</button>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="activeTab === 'question_bank'" class="tab-pane reveal-el" #revealBlock>
+         <div class="luxury-card" style="padding: 30px;">
+           <h3 style="color: var(--navy-deep); margin-bottom: 20px;">بنك أسئلة المقرر</h3>
+           <p *ngIf="!selectedCourse.questionBank || selectedCourse.questionBank.length === 0" style="color: var(--text-muted);">لا توجد أسئلة محفوظة في البنك حالياً. يمكنك إضافة الأسئلة من داخل محرك الامتحانات.</p>
+
+           <div *ngIf="selectedCourse.questionBank && selectedCourse.questionBank.length > 0" style="display: flex; flex-direction: column; gap: 15px;">
+             <div *ngFor="let bq of selectedCourse.questionBank; let bi = index" style="border: 1px solid var(--border-light); padding: 15px; border-radius: 4px;">
+               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                  <div style="display: flex; gap: 10px; align-items: center;">
+                    <span class="badge luxury-badge-dark">{{ bq.difficulty }}</span>
+                    <button style="background: none; border: none; font-size: 1.2rem; cursor: pointer;" (click)="toggleStarQuestion(bq)">
+                      {{ bq.isStarred ? '⭐' : '☆' }}
+                    </button>
+                  </div>
+                  <div style="display: flex; gap: 10px;">
+                    <button style="background: transparent; border: 1px solid; border-radius: 4px; padding: 3px 8px; font-size: 0.75rem; cursor: pointer;"
+                            [style.borderColor]="bq.isVisibleToStudents ? '#166534' : '#64748b'"
+                            [style.color]="bq.isVisibleToStudents ? '#166534' : '#64748b'"
+                            (click)="toggleQuestionVisibility(bq)">
+                      {{ bq.isVisibleToStudents ? '👁 منشور للطلاب' : '🚫 مخفي' }}
+                    </button>
+                    <button style="background: none; border: none; color: #ef4444; cursor: pointer; font-size: 1.1rem;" (click)="deleteFromQuestionBank(bi)" title="حذف من البنك">🗑</button>
+                  </div>
+               </div>
+               <p style="font-weight: bold; margin: 0 0 10px 0;">{{ bq.text }}</p>
+               <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                 <li *ngFor="let opt of bq.options" [style.color]="opt.isCorrect ? '#166534' : '#64748b'" [style.fontWeight]="opt.isCorrect ? 'bold' : 'normal'">
+                   {{ opt.isCorrect ? '✓' : '○' }} {{ opt.text }}
+                 </li>
+               </ul>
+             </div>
+           </div>
+         </div>
+      </div>
+
+      <div *ngIf="activeTab === 'statistics'" class="tab-pane reveal-el" #revealBlock>
+
+        <div style="display: flex; justify-content: flex-end; gap: 15px; margin-bottom: 20px;">
+           <button class="luxury-btn-outline-gold" (click)="exportToExcel()">📊 تصدير الدرجات (Excel)</button>
+           <button class="luxury-btn-solid-navy" (click)="exportCourseReport()">📄 استخراج تقرير الكشف (PDF - أبجدي)</button>
+           <button class="luxury-btn-solid-navy" style="background-color: #4f46e5; border-color: #4f46e5;">📝 توليد تقرير المقرر الآلي (Quality Report)</button>
+        </div>
+
+        <div class="luxury-card stats-card" *ngIf="selectedCourse.examStats">
+          <div class="card-inner">
+            <h3 class="stats-main-title">تحليل نتائج الامتحان النهائي</h3>
+
+            <div class="stats-overview-grid">
+              <div class="stat-box">
+                <span class="stat-value">{{ selectedCourse.examStats.successRate }}%</span>
+                <span class="stat-label">نسبة النجاح العامة</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-value">{{ selectedCourse.examStats.averageScore }}</span>
+                <span class="stat-label">متوسط درجات الطلاب</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-value">{{ selectedCourse.examStats.totalStudents }}</span>
+                <span class="stat-label">إجمالي الطلاب الممتحنين</span>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px;">
+               <div style="border: 1px solid var(--border-light); padding: 20px; border-radius: 8px;">
+                 <h4 style="color: var(--navy-deep); margin-top: 0;">🏆 أوائل الطلاب</h4>
+                 <ul style="list-style: none; padding: 0; margin: 0;">
+                   <li *ngFor="let top of selectedCourse.examStats.top5Students" style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #eee;">
+                     <span style="font-weight: bold;">{{ top.name }}</span>
+                     <span style="color: var(--gold-antique); font-weight: bold;">{{ top.score }} درجة</span>
+                   </li>
+                 </ul>
+               </div>
+
+               <div style="border: 1px solid #fee2e2; background: #fffafa; padding: 20px; border-radius: 8px;">
+                 <h4 style="color: #991b1b; margin-top: 0;">⚠️ طلاب بحاجة لدعم (أقل من 50%)</h4>
+                 <ul style="list-style: none; padding: 0; margin: 0;">
+                   <li *ngFor="let risk of selectedCourse.examStats.atRiskStudents" style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #fca5a5;">
+                     <span style="font-weight: bold; color: #7f1d1d;">{{ risk.name }}</span>
+                     <span style="color: #dc2626; font-weight: bold;">{{ risk.score }} درجة</span>
+                   </li>
+                 </ul>
+               </div>
+            </div>
+
+            <div *ngIf="selectedCourse.examStats.questionAnalytics" style="margin-top: 40px;">
+              <h4 style="color: var(--navy-deep); margin-bottom: 15px;">🧠 التحليل السيكومتري للأسئلة</h4>
+              <div *ngFor="let qa of selectedCourse.examStats.questionAnalytics" style="padding: 15px; border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 6px; margin-bottom: 10px;">
+                 <p style="margin: 0 0 5px 0; font-weight: bold; color: var(--text-dark);">{{ qa.text }}</p>
+                 <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                   <div>
+                     <span style="color: #64748b;">معامل الصعوبة: {{ qa.difficultyIndex }}%</span>
+                     <span style="color: #64748b; margin-right: 15px;">معامل التمييز: 0.45 (جيد)</span>
+                   </div>
+                   <span [style.color]="qa.difficultyIndex > 80 ? '#dc2626' : '#166534'" style="font-weight: bold;">{{ qa.alert }}</span>
+                 </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="empty-state" *ngIf="!selectedCourse.examStats">
+          <p>إحصائيات الامتحان غير متاحة حالياً. يرجى مراجعة التقييمات أولاً.</p>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+</div>

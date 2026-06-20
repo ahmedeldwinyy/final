@@ -1,0 +1,296 @@
+<div class="luxury-portal-wrapper qa-theme" dir="rtl">
+  <div class="luxury-bg-overlay"></div>
+
+  <div class="global-alerts" *ngIf="systemAlerts.length > 0">
+    <div *ngFor="let alert of systemAlerts" class="alert-box" [ngClass]="'alert-' + alert.type">
+      <span class="alert-icon" *ngIf="alert.type === 'warning'">⚠️</span>
+      <span class="alert-icon" *ngIf="alert.type === 'error'">🛑</span>
+      <span class="alert-icon" *ngIf="alert.type === 'success'">✅</span>
+      <p class="alert-text">{{ alert.message }}</p>
+      <button class="close-alert" (click)="removeAlert(alert.id)">✖</button>
+    </div>
+  </div>
+
+  <div class="container main-content-layer">
+
+    <header class="portal-header reveal-el is-revealed">
+      <div class="qa-profile-header luxury-glass-card">
+        <div class="qa-info-wrapper">
+          <div class="avatar-container qa-avatar">
+            <div class="avatar">
+              <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+          </div>
+          <div class="info text-end">
+            <h3 class="student-name text-navy">إدارة الجودة والاعتماد</h3>
+            <span class="student-id">المراقب العام: {{ officerName }} | كلية الذكاء الاصطناعي</span>
+          </div>
+        </div>
+
+        <div class="quick-stats-divider"></div>
+
+        <div class="header-quick-stats qa-kpis">
+          <div class="stat-item">
+            <span class="stat-val text-success">{{ complianceRate }}%</span>
+            <span class="stat-lbl">معدل المطابقة (NARS)</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val text-danger badge-pulse">{{ pendingApprovalsCount }}</span>
+            <span class="stat-lbl">ملفات بانتظار الاعتماد</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val text-gold">{{ activeCoursesCount }}</span>
+            <span class="stat-lbl">مقررات نشطة</span>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="main-title text-glow">مركز المراقبة الأكاديمية</h1>
+      <div class="gold-separator"></div>
+      <p class="subtitle">مراقبة الجودة، مراجعة توصيف المقررات، واعتماد التقييمات وبنوك الأسئلة.</p>
+    </header>
+
+    <div class="dashboard-tabs qa-nav-tabs luxury-card animated-border">
+      <button class="tab-btn luxury-tab" [class.active]="activeTab === 'overview'" (click)="setActiveTab('overview')">
+        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        لوحة القيادة
+      </button>
+      <button class="tab-btn luxury-tab" [class.active]="activeTab === 'validations'" (click)="setActiveTab('validations')">
+        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><polyline points="16 13 8 13"></polyline><polyline points="16 17 8 17"></polyline><polyline points="10 9 9 9 8 9"></polyline></svg>
+        مركز الاعتمادات
+        <span class="badge luxury-badge-danger badge-pulse" *ngIf="pendingApprovalsCount > 0">{{ pendingApprovalsCount }}</span>
+      </button>
+      <button class="tab-btn luxury-tab" [class.active]="activeTab === 'analytics'" (click)="setActiveTab('analytics')">
+        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        التحليل السيكومتري و ILOs
+      </button>
+      <button class="tab-btn luxury-tab" [class.active]="activeTab === 'export'" (click)="setActiveTab('export')">
+        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        تصدير حقائب المقررات
+      </button>
+    </div>
+
+    <div class="tab-content animated-fade-in" *ngIf="activeTab === 'overview'">
+
+      <section class="qa-alerts-section" *ngIf="criticalAlerts.length > 0">
+        <h3 class="section-title text-danger">تنبيهات جودة حرجة</h3>
+        <div class="grid-container">
+          <div *ngFor="let alert of criticalAlerts" class="luxury-card alert-card border-danger hover-glow">
+            <div class="alert-card-header">
+              <span class="badge luxury-badge-danger">{{ alert.courseCode }}</span>
+              <span class="alert-time">{{ alert.timestamp | date:'shortTime' }}</span>
+            </div>
+            <h4 class="alert-issue">{{ alert.issue }}</h4>
+            <p class="alert-desc text-slate">{{ alert.description }}</p>
+            <button class="luxury-btn-outline-danger btn-sm" (click)="resolveAlert(alert)">مراجعة المشكلة</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="courses-matrix-section mt-40">
+        <div class="section-header-flex">
+          <h3 class="section-title">حالة المقررات الدراسية</h3>
+          <div class="search-input-wrapper" style="max-width: 300px;">
+            <input type="text" class="luxury-select" placeholder="بحث بكود أو اسم المقرر..." [(ngModel)]="searchQuery" (input)="filterDashboardCourses()">
+          </div>
+        </div>
+
+        <div class="qa-table-container luxury-card custom-scrollbar">
+          <table class="qa-table">
+            <thead>
+              <tr>
+                <th>كود المقرر</th>
+                <th>اسم المقرر</th>
+                <th>أستاذ المقرر</th>
+                <th>توصيف المقرر</th>
+                <th>مصفوفة (ILOs)</th>
+                <th>بنوك الأسئلة</th>
+                <th>حالة الاعتماد</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let course of displayedCourses" class="table-row-hover">
+                <td><span class="luxury-tag-gold" dir="ltr">{{ course.code }}</span></td>
+                <td class="font-bold text-navy">{{ course.name }}</td>
+                <td class="text-slate">{{ course.doctorName }}</td>
+
+                <td class="status-cell">
+                  <span class="status-icon" [ngClass]="course.specsStatus === 'Approved' ? 'text-success' : (course.specsStatus === 'Pending' ? 'text-warning' : 'text-danger')">
+                    <svg *ngIf="course.specsStatus === 'Approved'" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    <svg *ngIf="course.specsStatus === 'Pending'" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    <svg *ngIf="course.specsStatus === 'Missing'" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                  </span>
+                </td>
+                <td class="status-cell">
+                  <span class="status-icon" [ngClass]="course.iloStatus === 'Approved' ? 'text-success' : 'text-warning'">
+                    <svg *ngIf="course.iloStatus === 'Approved'" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    <svg *ngIf="course.iloStatus !== 'Approved'" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                  </span>
+                </td>
+                <td class="status-cell">
+                  <span class="status-icon text-navy font-bold">{{ course.questionBankCount }}</span> سؤال
+                </td>
+
+                <td>
+                  <span class="status-pill"
+                        [class.badge-success]="course.overallStatus === 'Ready'"
+                        [class.badge-warning]="course.overallStatus === 'Needs Review'"
+                        [class.badge-danger]="course.overallStatus === 'Incomplete'">
+                    {{ course.overallStatus === 'Ready' ? 'مكتمل ومعتمد' : (course.overallStatus === 'Needs Review' ? 'قيد المراجعة' : 'غير مكتمل') }}
+                  </span>
+                </td>
+
+                <td>
+                  <button class="luxury-btn-outline-gold btn-sm" (click)="openCourseDetails(course)">فتح الملف</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content animated-fade-in" *ngIf="activeTab === 'validations'">
+      <div class="content-header-row">
+        <h3 class="tab-section-title">طلبات الاعتماد المعلقة</h3>
+        <p class="text-muted">قم بمراجعة الملفات والامتحانات المرفوعة من قبل أعضاء هيئة التدريس لإصدار قرار الاعتماد.</p>
+      </div>
+
+      <div *ngIf="pendingValidations.length === 0" class="empty-state">
+        <div class="empty-icon text-success">🎉</div>
+        <h3>لا توجد طلبات معلقة</h3>
+        <p>جميع ملفات وامتحانات المقررات تم مراجعتها بنجاح.</p>
+      </div>
+
+      <div class="validation-list">
+        <div *ngFor="let item of pendingValidations" class="luxury-card validation-card lockdown-style">
+          <div class="val-header">
+            <div class="val-title-group">
+              <span class="badge luxury-badge-warning">قيد المراجعة</span>
+              <h4 class="val-doc-title text-navy">{{ item.documentTitle }}</h4>
+            </div>
+            <div class="val-meta text-slate">
+              <span><strong>المقرر:</strong> {{ item.courseName }} ({{ item.courseCode }})</span>
+              <span class="separator-dot">•</span>
+              <span><strong>مرفوع بواسطة:</strong> {{ item.uploadedBy }}</span>
+              <span class="separator-dot">•</span>
+              <span><strong>النوع:</strong> {{ item.type === 'Exam' ? 'امتحان إلكتروني' : 'ملف توصيف' }}</span>
+            </div>
+          </div>
+
+          <div class="val-actions header-border mt-20 pt-20">
+            <button class="luxury-btn-outline-gold" (click)="previewDocument(item)">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" style="margin-left: 5px;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              معاينة المحتوى
+            </button>
+            <div class="action-group">
+              <button class="luxury-btn-solid-danger btn-shine" (click)="openRejectModal(item)">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" style="margin-left: 5px;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                رفض وإعادة
+              </button>
+              <button class="luxury-btn-solid-success btn-shine" (click)="approveDocument(item)">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" style="margin-left: 5px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                اعتماد ونشر
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content animated-fade-in" *ngIf="activeTab === 'analytics'">
+      <div class="content-header-row">
+        <h3 class="tab-section-title">التحليل السيكومتري وتغطية نواتج التعلم</h3>
+        <p class="text-muted">تحليل أداء الامتحانات (معامل الصعوبة والتمييز) ومدى مطابقة الأسئلة لمصفوفة ILOs.</p>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="luxury-card chart-card">
+          <h4 class="chart-title text-navy">نسب تغطية مخرجات التعلم المستهدفة (ILOs)</h4>
+          <div class="chart-placeholder luxury-stats-bg">
+            <div class="ilo-bar-group">
+              <div class="ilo-label">
+                <span>المعرفة والفهم (Knowledge)</span>
+                <span class="text-navy font-bold">40% من الامتحان</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill bg-navy" style="width: 40%"></div></div>
+            </div>
+            <div class="ilo-bar-group mt-15">
+              <div class="ilo-label">
+                <span>المهارات الذهنية (Intellectual)</span>
+                <span class="text-navy font-bold">30% من الامتحان</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill bg-gold" style="width: 30%"></div></div>
+            </div>
+            <div class="ilo-bar-group mt-15">
+              <div class="ilo-label">
+                <span>المهارات المهنية (Professional)</span>
+                <span class="text-navy font-bold">20% من الامتحان</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill bg-success" style="width: 20%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="luxury-card alerts-card">
+          <h4 class="chart-title text-danger">أسئلة تتطلب المراجعة (معامل تمييز منخفض)</h4>
+          <div class="psycho-alerts-list custom-scrollbar">
+            <div *ngFor="let qAlert of psychometricAlerts" class="psycho-item header-border pt-10 pb-10">
+              <p class="q-text text-navy font-bold">{{ qAlert.questionText }}</p>
+              <div class="psycho-stats flex-row-between mt-10">
+                <span class="text-slate text-sm">مقرر: {{ qAlert.courseCode }}</span>
+                <span class="badge luxury-badge-danger">معامل تمييز: {{ qAlert.discriminationIndex }}</span>
+                <span class="badge luxury-badge-warning">معامل صعوبة: {{ qAlert.difficultyIndex }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content animated-fade-in" *ngIf="activeTab === 'export'">
+      <div class="content-header-row">
+        <h3 class="tab-section-title">تصدير حقائب المقررات للجان الاعتماد</h3>
+        <p class="text-muted">تجميع كافة ملفات المقرر، الامتحانات، الإحصائيات، ونماذج الإجابة في ملف ZIP واحد وموثق.</p>
+      </div>
+
+      <div class="grid-container">
+        <div *ngFor="let course of coursesReadyForExport" class="luxury-card export-card text-center hover-glow">
+          <div class="export-icon-wrapper mb-20">
+            <svg class="text-gold" viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          </div>
+          <h4 class="export-course-name text-navy font-bold">{{ course.name }}</h4>
+          <p class="text-slate mb-20" dir="ltr">{{ course.code }}</p>
+          <div class="export-checks text-end mb-20 text-sm text-slate">
+            <p>✅ ملف التوصيف معتمد</p>
+            <p>✅ الـ Blueprint معتمد</p>
+            <p>✅ تقرير الامتحانات متوفر</p>
+          </div>
+          <button class="luxury-btn-solid-navy w-full btn-shine" (click)="exportCoursePortfolio(course)">
+            توليد حقيبة المقرر (ZIP)
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div> <div class="modal-overlay blur-bg" *ngIf="showRejectModal">
+    <div class="luxury-card modal-content animated-slide-up">
+      <div class="modal-header header-border pb-15 mb-20 flex-row-between">
+        <h3 class="text-danger m-0">رفض وإعادة الملف</h3>
+        <button class="close-alert" (click)="closeRejectModal()">✖</button>
+      </div>
+      <div class="modal-body">
+        <p class="text-navy font-bold mb-10">يرجى كتابة سبب الرفض لإرساله لأستاذ المقرر:</p>
+        <textarea class="luxury-select w-full mt-10" rows="5" placeholder="اكتب ملاحظات الجودة هنا (مثال: عدم مطابقة الأسئلة للـ Blueprint)..." [(ngModel)]="rejectionReason"></textarea>
+      </div>
+      <div class="modal-footer flex-row-end mt-20 pt-15 header-border">
+        <button class="luxury-btn-outline-gold ms-10" (click)="closeRejectModal()">إلغاء</button>
+        <button class="luxury-btn-solid-danger btn-shine" (click)="submitRejection()" [disabled]="!rejectionReason.trim()">
+          إرسال الملاحظات
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

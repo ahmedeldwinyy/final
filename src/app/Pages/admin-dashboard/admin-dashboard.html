@@ -1,0 +1,142 @@
+<!-- System Health Alert Banners -->
+<div *ngIf="systemHealth()" class="mb-6 animate-fade-in">
+  <!-- Degraded Banner -->
+  <div *ngIf="systemHealth()?.overall_status === 'degraded'" 
+       class="flex items-center gap-3 p-4 bg-amber-50 border border-amber-200 text-amber-800 rounded-xl shadow-[0_4px_12px_rgba(245,158,11,0.08)]">
+    <span class="material-symbols-outlined text-amber-600 animate-pulse">warning</span>
+    <div class="flex-1">
+      <span class="font-bold text-sm">حالة النظام متراجعة (Degraded System Status):</span>
+      <span class="text-xs ml-2">بعض الخدمات قد تواجه تأخيراً أو تعمل بآلية بديلة. الرجاء مراجعة لوحة التشخيص.</span>
+    </div>
+    <a routerLink="/admin-dashboard/health" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold px-3 py-1.5 rounded-lg transition-colors">
+      عرض التشخيص
+    </a>
+  </div>
+
+  <!-- Unhealthy Banner -->
+  <div *ngIf="systemHealth()?.overall_status === 'unhealthy'" 
+       class="flex items-center gap-3 p-4 bg-red-50 border border-red-200 text-red-800 rounded-xl shadow-[0_4px_12px_rgba(239,68,68,0.08)]">
+    <span class="material-symbols-outlined text-red-600 animate-bounce">error</span>
+    <div class="flex-1">
+      <span class="font-bold text-sm">النظام غير مستقر (System Unhealthy):</span>
+      <span class="text-xs ml-2">تواجه البنية التحتية مشاكل حرجة حالياً. تحقق من حالة القواعد والخوادم.</span>
+    </div>
+    <a routerLink="/admin-dashboard/health" class="text-xs bg-red-100 hover:bg-red-200 text-red-950 font-bold px-3 py-1.5 rounded-lg transition-colors">
+      التشخيص الفوري
+    </a>
+  </div>
+</div>
+
+<div class="mb-10">
+  <h1 class="font-manrope text-3xl font-bold text-text-dark">Faculty Dashboard</h1>
+  <p class="text-text-gray mt-1">Overview and management of the AI Faculty academic progress.</p>
+</div>
+
+<!-- Loading indicator (Skeleton layout) -->
+<div *ngIf="isLoading()" class="space-y-6">
+  <!-- Stats Row Skeleton -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 animate-pulse">
+    <div *ngFor="let i of [1,2,3,4]" class="h-32 bg-slate-200/60 rounded-2xl border border-ui-border"></div>
+  </div>
+  <!-- Structural Stats Skeleton -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 animate-pulse">
+    <div *ngFor="let i of [1,2,3,4,5]" class="h-32 bg-slate-200/60 rounded-2xl border border-ui-border"></div>
+  </div>
+  <!-- Quick Actions Skeleton -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 animate-pulse">
+    <div *ngFor="let i of [1,2,3,4,5]" class="h-56 bg-slate-200/60 rounded-2xl border border-ui-border"></div>
+  </div>
+</div>
+
+<!-- Stats Row -->
+<div *ngIf="!isLoading()" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+  <app-card title="Current Academic Year" [value]="overview()?.active_year?.name || 'None'" icon="event_note" iconColor="primary" [badge]="overview()?.active_year ? 'ACTIVE' : 'NONE'" badgeColor="primary"></app-card>
+  <app-card title="Total Doctors" [value]="overview()?.total_doctors?.toString() || '0'" icon="person_pin_circle" iconColor="success" badge="System Users" badgeColor="success"></app-card>
+  <app-card title="Total Courses" [value]="overview()?.total_courses?.toString() || '0'" icon="book" iconColor="accent" badge="Catalog" badgeColor="gray"></app-card>
+  <app-card title="Pending Reviews" [value]="overview()?.pending_reviews?.toString() || '0'" icon="pending_actions" iconColor="warning" badge="Files Pending" badgeColor="warning"></app-card>
+</div>
+
+<!-- Structural Stats Row -->
+<div *ngIf="!isLoading()" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-10">
+  <app-card title="Programs / Departments" [value]="structureSummary()?.programs_count?.toString() || '0'" icon="schema" iconColor="primary" badge="Active Tracks" badgeColor="primary"></app-card>
+  <app-card title="Academic Levels" [value]="structureSummary()?.levels_count?.toString() || '0'" icon="layers" iconColor="success" badge="Curriculum Stages" badgeColor="success"></app-card>
+  <app-card title="Semesters" [value]="structureSummary()?.semesters_count?.toString() || '0'" icon="calendar_today" iconColor="accent" badge="Study Terms" badgeColor="gray"></app-card>
+  <app-card title="Rejected Files" [value]="structureSummary()?.rejected_count?.toString() || '0'" icon="cancel" iconColor="danger" badge="Needs Attention" badgeColor="danger"></app-card>
+  <app-card title="Missing Files" [value]="structureSummary()?.missing_count?.toString() || '0'" icon="rule" iconColor="warning" badge="To Be Uploaded" badgeColor="warning"></app-card>
+</div>
+<!-- Quick Access Portal -->
+<div *ngIf="!isLoading()" class="mb-10 animate-fade-in">
+  <h3 class="font-bold text-lg text-text-dark mb-4">Quick Management Actions</h3>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+    
+    <a routerLink="/admin-dashboard/documents" class="bg-white p-6 rounded-xl border border-ui-border shadow-[0px_4px_20px_rgba(0,0,0,0.04)] hover:border-blue-300 hover:shadow-md transition-all duration-200 group flex flex-col justify-between h-full interactive-card">
+      <div>
+        <div class="p-2.5 rounded-lg bg-blue-50 text-primary w-fit group-hover:bg-primary group-hover:text-white transition-colors duration-200 mb-4">
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">folder</span>
+        </div>
+        <h4 class="font-bold text-base text-text-dark group-hover:text-primary transition-colors mb-1">Rag Files</h4>
+        <p class="text-xs text-text-gray leading-relaxed">Ingest PDFs/TXTs, edit OCR markdown, approve, and index RAG files for AI RAG pipeline.</p>
+      </div>
+      <span class="text-xs text-primary font-bold mt-4 flex items-center gap-1">Manage Rag Files <span class="material-symbols-outlined text-sm transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span></span>
+    </a>
+
+    <a routerLink="/admin-dashboard/academic-years" class="bg-white p-6 rounded-xl border border-ui-border shadow-[0px_4px_20px_rgba(0,0,0,0.04)] hover:border-emerald-300 hover:shadow-md transition-all duration-200 group flex flex-col justify-between h-full interactive-card">
+      <div>
+        <div class="p-2.5 rounded-lg bg-emerald-50 text-success w-fit group-hover:bg-success group-hover:text-white transition-colors duration-200 mb-4">
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+        </div>
+        <h4 class="font-bold text-base text-text-dark group-hover:text-success transition-colors mb-1">Academic Years</h4>
+        <p class="text-xs text-text-gray leading-relaxed">Review timelines, create and clone year schedules, and activate global active years.</p>
+      </div>
+      <span class="text-xs text-success font-bold mt-4 flex items-center gap-1">Manage Years <span class="material-symbols-outlined text-sm transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span></span>
+    </a>
+
+    <a routerLink="/admin-dashboard/courses" class="bg-white p-6 rounded-xl border border-ui-border shadow-[0px_4px_20px_rgba(0,0,0,0.04)] hover:border-purple-300 hover:shadow-md transition-all duration-200 group flex flex-col justify-between h-full interactive-card">
+      <div>
+        <div class="p-2.5 rounded-lg bg-purple-50 text-accent w-fit group-hover:bg-accent group-hover:text-white transition-colors duration-200 mb-4">
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+        </div>
+        <h4 class="font-bold text-base text-text-dark group-hover:text-accent transition-colors mb-1">Courses Catalog</h4>
+        <p class="text-xs text-text-gray leading-relaxed">Manage programs, levels, semesters, and courses structure mapping.</p>
+      </div>
+      <span class="text-xs text-accent font-bold mt-4 flex items-center gap-1">Manage Catalog <span class="material-symbols-outlined text-sm transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span></span>
+    </a>
+
+    <a routerLink="/admin-dashboard/users" class="bg-white p-6 rounded-xl border border-ui-border shadow-[0px_4px_20px_rgba(0,0,0,0.04)] hover:border-amber-300 hover:shadow-md transition-all duration-200 group flex flex-col justify-between h-full interactive-card">
+      <div>
+        <div class="p-2.5 rounded-lg bg-amber-50 text-warning w-fit group-hover:bg-warning group-hover:text-white transition-colors duration-200 mb-4">
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+        </div>
+        <h4 class="font-bold text-base text-text-dark group-hover:text-warning transition-colors mb-1">Users & Assignments</h4>
+        <p class="text-xs text-text-gray leading-relaxed">Create users, reset doctor passwords, and manage doctor-course assignments.</p>
+      </div>
+      <span class="text-xs text-warning font-bold mt-4 flex items-center gap-1">Manage Users <span class="material-symbols-outlined text-sm transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span></span>
+    </a>
+
+    <a routerLink="/admin-dashboard/academic-files" class="bg-white p-6 rounded-xl border border-ui-border shadow-[0px_4px_20px_rgba(0,0,0,0.04)] hover:border-blue-300 hover:shadow-md transition-all duration-200 group flex flex-col justify-between h-full interactive-card">
+      <div>
+        <div class="p-2.5 rounded-lg bg-blue-50 text-primary w-fit group-hover:bg-primary group-hover:text-white transition-colors duration-200 mb-4">
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">cloud_upload</span>
+        </div>
+        <h4 class="font-bold text-base text-text-dark group-hover:text-primary transition-colors mb-1">Doctor Uploads</h4>
+        <p class="text-xs text-text-gray leading-relaxed">Monitor and manage doctor-uploaded checklist files, reset file status, or delete items.</p>
+      </div>
+      <span class="text-xs text-primary font-bold mt-4 flex items-center gap-1">Manage Uploads <span class="material-symbols-outlined text-sm transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span></span>
+    </a>
+
+  </div>
+</div>
+
+
+
+<!-- Recent Activity Table -->
+<div *ngIf="!isLoading()" class="mb-10">
+  <app-data-table 
+    title="Recent Activity" 
+    [columns]="activityColumns" 
+    [data]="activityData()" 
+    [showSearch]="false">
+  </app-data-table>
+</div>
+
+

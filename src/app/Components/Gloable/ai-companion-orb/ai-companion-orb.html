@@ -1,0 +1,138 @@
+<div class="ai-companion-wrapper" dir="rtl">
+  <!-- Inactive Hint / Suggestion Bubble -->
+  <div class="orb-hint-bubble" [class.show]="showHint() && state() === 'orb'">
+    <span class="bubble-text">{{ currentHint() }}</span>
+    <span class="bubble-arrow"></span>
+  </div>
+
+  <!-- Unified Morph Container -->
+  <div #containerEl 
+       class="orb-morph-container"
+       [class.state-orb]="state() === 'orb'"
+       [class.state-chat]="state() === 'chat'"
+       [style.transform]="orbTransform()"
+       (click)="onContainerClick($event)">
+
+    <!-- ORB MODE -->
+    <ng-container *ngIf="state() === 'orb'">
+      <div class="orb-visual-core">
+        <!-- Floating core layers with complex glowing filters -->
+        <div class="orb-layer core-glow"></div>
+        <div class="orb-layer middle-layer"></div>
+        <div class="orb-layer outer-glass">
+          <!-- Swirling inner neural network patterns -->
+          <svg class="neural-lines" viewBox="0 0 100 100">
+            <circle cx="35" cy="35" r="2" fill="rgba(255,255,255,0.75)"></circle>
+            <circle cx="68" cy="30" r="1.8" fill="rgba(255,255,255,0.75)"></circle>
+            <circle cx="52" cy="72" r="2.2" fill="rgba(255,255,255,0.75)"></circle>
+            <circle cx="30" cy="65" r="1.5" fill="rgba(255,255,255,0.6)"></circle>
+            <circle cx="70" cy="62" r="1.5" fill="rgba(255,255,255,0.6)"></circle>
+            
+            <line x1="35" y1="35" x2="68" y2="30" stroke="rgba(255,255,255,0.22)" stroke-width="0.75"></line>
+            <line x1="68" y1="30" x2="52" y2="72" stroke="rgba(255,255,255,0.22)" stroke-width="0.75"></line>
+            <line x1="52" y1="72" x2="35" y2="35" stroke="rgba(255,255,255,0.22)" stroke-width="0.75"></line>
+            <line x1="35" y1="35" x2="30" y2="65" stroke="rgba(255,255,255,0.18)" stroke-width="0.6"></line>
+            <line x1="52" y1="72" x2="30" y2="65" stroke="rgba(255,255,255,0.18)" stroke-width="0.6"></line>
+            <line x1="68" y1="30" x2="70" y2="62" stroke="rgba(255,255,255,0.18)" stroke-width="0.6"></line>
+            <line x1="52" y1="72" x2="70" y2="62" stroke="rgba(255,255,255,0.18)" stroke-width="0.6"></line>
+          </svg>
+        </div>
+        
+        <!-- Interactive Floating Particles -->
+        <canvas #orbCanvas class="orb-canvas"></canvas>
+      </div>
+    </ng-container>
+
+    <!-- CHAT INTERFACE MODE (Seamless Morph) -->
+    <ng-container *ngIf="state() === 'chat'">
+      <div class="chat-content-wrapper" (click)="$event.stopPropagation()">
+        <!-- Header -->
+        <div class="chat-header">
+          <div class="header-avatar-area">
+            <div class="mini-orb">
+              <span class="material-symbols-outlined text-[#496A8A] text-lg font-light">smart_toy</span>
+            </div>
+            <div>
+              <h3 class="header-title">المساعد الأكاديمي</h3>
+              <div class="header-status">
+                <span class="status-ping">
+                  <span class="ping-ring"></span>
+                  <span class="ping-dot"></span>
+                </span>
+                <span class="status-text">متصل الآن</span>
+              </div>
+            </div>
+          </div>
+          <button (click)="closeChat($event)" class="close-btn">
+            <span class="material-symbols-outlined text-lg">close</span>
+          </button>
+        </div>
+
+        <!-- Scrollable Messages Area -->
+        <div #chatHolder class="chat-messages scrollbar-hide flex flex-col">
+          <!-- Welcomer before interaction starts -->
+          <div *ngIf="chatReady() && !chatStarted" class="welcome-container">
+            <div class="welcome-orb-presence">
+              <div class="presence-ring ring-1"></div>
+              <div class="presence-ring ring-2"></div>
+              <span class="material-symbols-outlined presence-icon">insights</span>
+            </div>
+            <div #helloMsg class="welcome-text-typing"></div>
+            
+            <!-- Context Suggestions -->
+            <div class="suggestions-grid">
+              <button *ngFor="let sug of suggestions" 
+                      (click)="clickSuggestion(sug, $event)" 
+                      class="suggestion-chip">
+                {{ sug }}
+              </button>
+            </div>
+          </div>
+
+          <!-- Chat Readiness Offline State -->
+          <div *ngIf="!chatReady()" class="welcome-container flex flex-col items-center justify-center my-auto text-center px-4 py-8 animate-fade-in">
+            <div class="welcome-orb-presence bg-red-950/10 border border-red-500/20 text-red-500 mb-4 shadow-[0_0_15px_rgba(239,68,68,0.15)] flex items-center justify-center w-16 h-16 rounded-full mx-auto">
+              <span class="material-symbols-outlined text-2xl text-red-500">cloud_off</span>
+            </div>
+            <h3 class="text-sm font-bold text-gray-800 mb-1.5 font-manrope">المساعد الأكاديمي غير متصل</h3>
+            <p class="text-xs text-gray-500 max-w-[220px] leading-relaxed mx-auto">
+              مساعد الذكاء الاصطناعي غير متصل حالياً. بيتم تحديث قاعدة المعرفة.
+            </p>
+            <span class="text-[9px] text-gray-400 mt-2 font-mono uppercase tracking-wider block">The AI Assistant is currently offline. The knowledge base is being updated.</span>
+          </div>
+ 
+          <!-- Active Conversation -->
+          <ng-container *ngIf="chatReady() && chatStarted">
+            <app-msg-box *ngFor="let msg of chatHistory" 
+                         [msg]="msg.msg" 
+                         [isUser]="msg.isUser" 
+                         [isLoading]="msg.isLoading"></app-msg-box>
+          </ng-container>
+        </div>
+ 
+        <!-- Chat Input Footer -->
+        <div class="chat-footer"
+             [class.opacity-60]="!chatReady()"
+             [class.pointer-events-none]="!chatReady()">
+          <div class="input-container">
+            <input [(ngModel)]="msgContent" 
+                   (keydown.enter)="submitAnswer(msgContent, $event)" 
+                   [disabled]="!chatReady()"
+                   class="chat-input" 
+                   [placeholder]="chatReady() ? 'اسألني عن الكلية...' : 'الدردشة مغلقة حالياً...'" 
+                   type="text">
+            <button (click)="submitAnswer(msgContent, $event)" 
+                    [disabled]="!chatReady()"
+                    class="send-btn"
+                    [class.opacity-50]="!chatReady()">
+              <svg class="send-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+  </div>
+</div>

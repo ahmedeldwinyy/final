@@ -1,0 +1,125 @@
+<section class="constellation-section py-20 relative overflow-hidden" dir="rtl">
+  <!-- Dynamic backdrop glow -->
+  <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-[#7FA6C9]/10 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#6E7EBB]/8 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="container relative z-10">
+    <!-- Header Block -->
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs uppercase tracking-widest text-[#C5A059] font-semibold">تأثير مكمل للأجيال الجاية</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-3 leading-tight font-manrope">
+        نجوم إنجازات طلابنا
+      </h2>
+      <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+        في فضاء كلية الذكاء الاصطناعي، كل نجاح أو مشروع متميز لطلابنا هو نجمة بتنور طريقنا. تعالي شوف المبتكرين بتوعنا عملوا إيه.
+      </p>
+    </div>
+
+    <!-- Filters and Control Buttons -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8 bg-white/5 border border-white/10 p-3 rounded-2xl backdrop-blur-md">
+      <!-- Specialization Filters -->
+      <div class="flex flex-wrap gap-2">
+        <button (click)="setFilter('all')" 
+                [class.active]="selectedCategory() === 'all'"
+                class="filter-tab">
+          الكل
+        </button>
+        <button (click)="setFilter('ml')" 
+                [class.active]="selectedCategory() === 'ml'"
+                class="filter-tab tab-ml">
+          تعلم الآلة
+        </button>
+        <button (click)="setFilter('cv')" 
+                [class.active]="selectedCategory() === 'cv'"
+                class="filter-tab tab-cv">
+          الرؤية الحاسوبية
+        </button>
+        <button (click)="setFilter('nlp')" 
+                [class.active]="selectedCategory() === 'nlp'"
+                class="filter-tab tab-nlp">
+          معالجة اللغة الطبيعية
+        </button>
+        <button (click)="setFilter('robotics')" 
+                [class.active]="selectedCategory() === 'robotics'"
+                class="filter-tab tab-robotics">
+          الروبوتات والأنظمة الذكية
+        </button>
+        <button (click)="setFilter('ds')" 
+                [class.active]="selectedCategory() === 'ds'"
+                class="filter-tab tab-ds">
+          علم البيانات
+        </button>
+      </div>
+
+      <!-- Canvas helpers -->
+      <div class="flex items-center gap-2">
+        <span class="text-xs text-gray-400 font-light flex items-center gap-1">
+          <span class="material-symbols-outlined text-sm font-light">drag_pan</span>
+          شد واسحب عشان تستكشف | لف البكرة عشان تقرب وتفرد
+        </span>
+        <button (click)="resetView()" class="control-btn" title="إعادة ضبط الرؤية">
+          <span class="material-symbols-outlined text-sm">restart_alt</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Constellation Canvas Container -->
+    <div class="relative w-full rounded-3xl border border-white/10 bg-[#050b14]/70 backdrop-blur-sm overflow-hidden shadow-2xl cursor-grab active:cursor-grabbing">
+      <canvas #constellationCanvas 
+              (mousedown)="onCanvasMouseDown($event)"
+              (mousemove)="onCanvasMouseMove($event)"
+              (mouseup)="onCanvasMouseUp()"
+              (mouseleave)="onCanvasMouseLeave()"
+              (wheel)="onCanvasWheel($event)"
+              class="block w-full h-[680px]"></canvas>
+
+      <!-- Hover Card Overlay Details Dialog -->
+      <div *ngIf="cardVisible() && hoveredStar() as star"
+           class="absolute card-details-overlay"
+           [style.left.px]="cardX()"
+           [style.top.px]="cardY()">
+        
+        <!-- Header Info -->
+        <div class="card-inner-header flex items-center justify-between gap-3 mb-3">
+          <div>
+            <span class="card-category-tag" [style.background-color]="star.glowColor + '1e'" [style.color]="star.glowColor" [style.border-color]="star.glowColor + '44'">
+              {{ star.categoryLabel }}
+            </span>
+            <h4 class="card-student-name mt-1">{{ star.name }}</h4>
+          </div>
+          <div class="star-badge-glow" [style.background]="star.glowColor" [style.box-shadow]="'0 0 12px ' + star.glowColor">
+            <span class="material-symbols-outlined text-white text-sm font-light">workspace_premium</span>
+          </div>
+        </div>
+
+        <!-- Project Title -->
+        <h3 class="card-project-title">{{ star.projectName }}</h3>
+
+        <!-- Achievement summary description -->
+        <p class="card-project-desc mt-2 mb-4">{{ star.achievement }}</p>
+
+        <!-- Tech chips footer -->
+        <div class="card-tech-list flex flex-wrap gap-1.5">
+          <span *ngFor="let tech of star.techStack" class="tech-chip">
+            {{ tech }}
+          </span>
+        </div>
+        
+        <!-- Subtle arrow connecting to the node -->
+        <div class="card-arrow"></div>
+      </div>
+    </div>
+
+    <!-- Symbolic message at footer -->
+    <div class="text-center mt-6">
+      <span class="text-xs text-gray-500 font-light flex items-center justify-center gap-1.5">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C5A059] opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-[#C5A059]"></span>
+        </span>
+        قدم معانا النهاردة، وضيف نجمتك اللي هتنور فضاء الكلية!
+      </span>
+    </div>
+
+  </div>
+</section>

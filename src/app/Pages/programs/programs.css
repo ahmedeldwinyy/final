@@ -1,0 +1,506 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* ================== المتغيرات ================== */
+.luxury-programs-wrapper {
+  --navy-deep: #050b14;
+  --navy-mid: #0a192f;
+  --ivory-cream: #F8F6F0;
+  --ivory-darker: #EFECE1;
+  --gold-antique: #C5A059;
+  --text-dark: #1e293b;
+  --text-light: #64748b;
+  --ease: cubic-bezier(0.25, 1, 0.5, 1);
+
+  font-family: 'Manrope', sans-serif;
+  overflow-x: hidden;
+  background-color: var(--ivory-cream);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ================== هيدر الصفحة ================== */
+.programs-hero {
+  padding: 150px 0 60px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--ivory-cream) 0%, #ffffff 100%);
+  border-bottom: 1px solid rgba(10, 25, 47, 0.05);
+}
+
+.main-title {
+  font-family: 'Amiri', serif;
+  font-size: 3.5rem;
+  color: var(--navy-deep);
+  margin-bottom: 20px;
+  letter-spacing: -1px;
+}
+
+.gold-line {
+  width: 60px;
+  height: 2px;
+  background-color: var(--gold-antique);
+  margin: 0 auto 20px;
+  transition: width 0.6s var(--ease);
+}
+
+.gold-line.left-align {
+  margin: 0 0 30px 0;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: var(--text-dark);
+  opacity: 0.7;
+}
+
+/* ================== البرنامج العام ================== */
+.general-program-section {
+  background-color: #ffffff;
+  padding: 80px 0;
+  border-top: 1px solid rgba(10, 25, 47, 0.08);
+  border-bottom: 1px solid rgba(10, 25, 47, 0.08);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-header h2 {
+  font-family: 'Amiri', serif;
+  font-size: 2.8rem;
+  margin-bottom: 15px;
+  color: var(--navy-deep);
+}
+
+.section-header p {
+  color: var(--text-dark);
+  font-size: 1.1rem;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  padding: 5px 15px;
+  border: 1px solid var(--gold-antique);
+  color: var(--gold-antique);
+  margin-bottom: 15px;
+}
+
+.dark-badge {
+  border-color: var(--navy-deep);
+  color: var(--navy-deep);
+}
+
+.gold-badge {
+  background-color: rgba(197, 160, 89, 0.1);
+}
+
+/* ================== الكروت الفخمة (العام والدراسات) ================== */
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 40px;
+}
+
+.luxury-card {
+  position: relative;
+  padding: 1px;
+  background: transparent;
+  transition: transform 0.6s var(--ease);
+}
+
+.luxury-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border: 1px solid rgba(10, 25, 47, 0.15);
+  transition: border-color 0.6s var(--ease);
+  z-index: 1;
+}
+
+.card-inner {
+  padding: 40px 30px;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+  background-color: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+}
+
+/* تأثير الإضاءة الفخم من الأسفل */
+.card-glow {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: var(--gold-antique);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s var(--ease);
+}
+
+.luxury-card:hover {
+  transform: translateY(-10px);
+}
+
+.luxury-card:hover::before {
+  border-color: var(--gold-antique);
+}
+
+.luxury-card:hover .card-glow {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.luxury-card h3 {
+  font-family: 'Amiri', serif;
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  line-height: 1.4;
+  color: var(--navy-deep);
+  transition: color 0.4s ease;
+}
+
+.separator {
+  width: 30px;
+  height: 1px;
+  background-color: var(--gold-antique);
+  margin-bottom: 20px;
+  transition: width 0.4s var(--ease);
+}
+
+.luxury-card:hover .separator {
+  width: 60px;
+}
+
+.luxury-card p {
+  color: var(--text-dark);
+  line-height: 1.8;
+}
+
+/* ================== برنامج البايو ================== */
+.bio-program-section {
+  background-color: var(--ivory-cream);
+  padding: 100px 0;
+}
+
+.bio-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+.bio-content {
+  flex: 1.2;
+}
+
+.bio-title {
+  font-family: 'Amiri', serif;
+  font-size: 3rem;
+  color: var(--navy-deep);
+  margin-bottom: 5px;
+}
+
+.bio-subtitle {
+  font-family: 'Amiri', serif;
+  font-size: 1.5rem;
+  color: var(--gold-antique);
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+.bio-desc {
+  font-size: 1.15rem;
+  line-height: 1.9;
+  color: var(--text-dark);
+  margin-bottom: 40px;
+}
+
+.luxury-list {
+  list-style: none;
+  padding: 0;
+}
+
+.luxury-list li {
+  margin-bottom: 20px;
+  padding-right: 20px;
+  position: relative;
+  line-height: 1.7;
+  transition: transform 0.3s ease;
+}
+
+.luxury-list li:hover {
+  transform: translateX(-5px);
+}
+
+.luxury-list li::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  background-color: var(--gold-antique);
+  transform: rotate(45deg);
+  transition: background-color 0.3s ease;
+}
+
+.luxury-list li:hover::before {
+  background-color: var(--navy-deep);
+}
+
+.luxury-list strong {
+  color: var(--navy-deep);
+  display: block;
+  font-size: 1.1rem;
+}
+
+.luxury-list span {
+  color: #475569;
+  font-size: 1rem;
+}
+
+/* صورة البايو وبروازها */
+.bio-image-side {
+  flex: 0.8;
+  display: flex;
+  justify-content: center;
+}
+
+.classic-frame {
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 3/4;
+  position: relative;
+  padding: 15px;
+  background-color: var(--ivory-cream);
+  border: 1px solid var(--gold-antique);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+}
+
+.frame-border {
+  position: absolute;
+  top: 15px; left: 15px; right: 15px; bottom: 15px;
+  border: 1px solid rgba(197, 160, 89, 0.5);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.frame-content {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  background-color: #fff;
+}
+
+.bio-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.5s var(--ease), filter 1s var(--ease);
+  filter: contrast(1.05) sepia(10%); /* بيديها طابع دافي فخم */
+}
+
+.classic-frame:hover .bio-img {
+  transform: scale(1.05);
+  filter: contrast(1.1) sepia(0%);
+}
+
+/* ================== قسم الطلبة الأجانب (شئون الوافدين) ================== */
+.intl-students-section {
+  padding: 60px 0;
+  background-color: #ffffff;
+}
+
+.intl-diploma-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  padding: 60px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(10, 25, 47, 0.04);
+}
+
+/* زخارف الزوايا للكارت الدبلوماسي */
+.corner-ornament {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--gold-antique);
+  opacity: 0.6;
+}
+.corner-ornament.top-right { top: 15px; right: 15px; border-bottom: none; border-left: none; }
+.corner-ornament.top-left { top: 15px; left: 15px; border-bottom: none; border-right: none; }
+.corner-ornament.bottom-right { bottom: 15px; right: 15px; border-top: none; border-left: none; }
+.corner-ornament.bottom-left { bottom: 15px; left: 15px; border-top: none; border-right: none; }
+
+.intl-content-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  position: relative;
+  z-index: 2;
+}
+
+.intl-text-side {
+  flex: 1.5;
+}
+
+.intl-title {
+  font-family: 'Amiri', serif;
+  font-size: 2.8rem;
+  color: var(--navy-deep);
+  margin-bottom: 15px;
+}
+
+.intl-desc {
+  font-size: 1.15rem;
+  line-height: 1.9;
+  color: var(--text-dark);
+  margin-bottom: 30px;
+}
+
+.intl-features-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.intl-features-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  transition: transform 0.3s ease;
+}
+
+.intl-features-list li:hover {
+  transform: translateX(-5px);
+}
+
+.icon-diamond {
+  color: var(--gold-antique);
+  font-size: 1.5rem;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.intl-features-list strong {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--navy-deep);
+  margin-bottom: 4px;
+}
+
+.intl-features-list span {
+  font-size: 1.05rem;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+.intl-graphic-side {
+  flex: 0.8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.globe-graphic {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 1px dashed rgba(197, 160, 89, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--ivory-cream);
+  box-shadow: inset 0 0 40px rgba(197, 160, 89, 0.1);
+  animation: slowSpin 20s linear infinite;
+}
+
+@keyframes slowSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ================== الدراسات العليا ================== */
+.postgrad-section {
+  padding: 60px 0 120px;
+  background-color: var(--ivory-cream);
+}
+
+.simple-list {
+  list-style: none;
+  padding: 0;
+}
+
+.simple-list li {
+  padding-right: 20px;
+  margin-bottom: 12px;
+  color: var(--text-dark);
+  position: relative;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.simple-list li:hover {
+  transform: translateX(-5px);
+  color: var(--navy-deep);
+}
+
+.simple-list li::before {
+  content: '—';
+  position: absolute;
+  right: 0;
+  color: var(--gold-antique);
+  transition: transform 0.3s ease;
+}
+
+.simple-list li:hover::before {
+  transform: translateX(3px);
+}
+
+/* ================== أنيميشن الظهور ================== */
+.reveal-el {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1s var(--ease), transform 1s var(--ease);
+}
+
+.reveal-el.is-revealed {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* ================== الموبايل ================== */
+@media (max-width: 992px) {
+  .bio-wrapper, .intl-content-wrapper {
+    flex-direction: column;
+  }
+  .bio-image-side, .intl-graphic-side {
+    width: 100%;
+    margin-top: 40px;
+  }
+  .intl-diploma-card {
+    padding: 30px 20px;
+  }
+  .main-title {
+    font-size: 2.5rem;
+  }
+  .section-header h2 {
+    font-size: 2.2rem;
+  }
+}

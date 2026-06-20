@@ -1,0 +1,8 @@
+ul li a {
+  transition: .3s;
+  display: inline-block;
+}
+ul li a:hover {
+  transform: translateX(-10px);
+  opacity: 1;
+}

@@ -1,0 +1,135 @@
+/* Chat Card Warm Sand Glass Styling */
+.chat-card {
+  background: rgba(252, 251, 248, 0.92);
+  border: 1px solid var(--border-color);
+  box-shadow: 
+    0 20px 45px rgba(30, 30, 30, 0.04), 
+    0 0 30px rgba(127, 166, 201, 0.02);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.chat-card:hover {
+  border-color: rgba(127, 166, 201, 0.3);
+  box-shadow: 
+    0 25px 55px rgba(30, 30, 30, 0.06), 
+    0 0 40px rgba(127, 166, 201, 0.04);
+}
+
+/* Header Override to Warm Slate-Cream translucent */
+::ng-deep app-chatbot .bg-black\/35 {
+  background: rgba(252, 251, 248, 0.85) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+/* Header Text Color Adaptations */
+::ng-deep app-chatbot .chat-card h3 {
+  color: var(--text-primary) !important;
+}
+::ng-deep app-chatbot .chat-card .text-gray-500 {
+  color: var(--text-secondary) !important;
+}
+
+/* Breathing core ring animation */
+.pulse-ring {
+  animation: ringBreathing 4s infinite alternate ease-in-out;
+}
+
+@keyframes ringBreathing {
+  0% {
+    box-shadow: 0 0 20px rgba(127, 166, 201, 0.15);
+    border-color: rgba(127, 166, 201, 0.25);
+  }
+  100% {
+    box-shadow: 0 0 35px rgba(127, 166, 201, 0.35);
+    border-color: rgba(127, 166, 201, 0.5);
+  }
+}
+
+/* Suggestion chips styling & animations */
+.suggestion-chip {
+  background: rgba(127, 166, 201, 0.04) !important;
+  border: 1px solid rgba(127, 166, 201, 0.15) !important;
+  color: var(--tech-blue-deep) !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.suggestion-chip:hover {
+  transform: translateY(-2px) scale(1.02);
+  background: rgba(127, 166, 201, 0.08) !important;
+  border-color: var(--tech-blue-soft) !important;
+  color: var(--tech-blue-deep) !important;
+  box-shadow: 0 4px 15px rgba(127, 166, 201, 0.1);
+}
+
+.suggestion-chip:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Welcoming Hello text color */
+::ng-deep app-chatbot .chat-card .text-gray-800 {
+  color: var(--text-primary) !important;
+}
+
+/* Scrollbar styling for message box */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Footer Input Wrapper Style overrides */
+::ng-deep app-chatbot .bg-white\/5 {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+::ng-deep app-chatbot .bg-white\/5 input {
+  color: var(--text-primary) !important;
+}
+
+::ng-deep app-chatbot .bg-white\/5 input::placeholder {
+  color: var(--text-muted) !important;
+}
+
+/* Deep-override message bubbles inside the card */
+::ng-deep app-chatbot app-msg-box .msg {
+  border-radius: 16px !important;
+  font-size: 0.9rem !important;
+  line-height: 1.6 !important;
+  padding: 12px 16px !important;
+  box-shadow: 0 4px 15px rgba(30, 30, 30, 0.02) !important;
+}
+
+/* User Message bubble (Soft Indigo Glass) */
+::ng-deep app-chatbot app-msg-box .msg.bg-\[\#bde0ef\] {
+  background: rgba(110, 126, 187, 0.06) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid rgba(110, 126, 187, 0.18) !important;
+}
+
+/* AI Message bubble (Soft White Glass) */
+::ng-deep app-chatbot app-msg-box .msg.bg-\[\#1a454d\] {
+  background: rgba(255, 255, 255, 0.95) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid rgba(127, 166, 201, 0.12) !important;
+}
+
+/* Loading animation dots fill override */
+::ng-deep app-chatbot app-msg-box .animate-bounce {
+  background-color: var(--tech-blue-soft) !important;
+}
+
+/* User headers inside bubbles */
+::ng-deep app-chatbot app-msg-box .text-gray-700 {
+  color: var(--text-secondary) !important;
+}
+
+/* Hide default visual message arrows */
+::ng-deep app-chatbot app-msg-box .user-chat .msg::before,
+::ng-deep app-chatbot app-msg-box .ai-chat .msg::before {
+  display: none !important;
+}
